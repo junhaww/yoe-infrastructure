@@ -1,0 +1,107 @@
+name: yoe-data
+
+services:
+  postgres:
+    image: postgres:16.6-bookworm
+    network_mode: host
+    restart: unless-stopped
+    env_file: /etc/yoe/node.env
+    environment:
+      PGDATA: /var/lib/postgresql/data/pgdata
+    entrypoint: ["/opt/yoe/pg-node.sh"]
+    command:
+      - postgres
+      - -c
+      - listen_addresses=*
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=10
+      - -c
+      - wal_keep_size=512MB
+      - -c
+      - hot_standby=on
+      - -c
+      - hot_standby_feedback=on
+      - -c
+      - max_standby_streaming_delay=30s
+      - -c
+      - wal_log_hints=on
+      - -c
+      - password_encryption=scram-sha-256
+      # 확정 결제 무손실: standby 2대 중 1대 이상이 WAL 을 받아야 커밋이 끝난다 (standby 에서는 무시됨)
+      - -c
+      - synchronous_standby_names=ANY 1 ("data-1","data-2","data-3")
+      - -c
+      - synchronous_commit=on
+      # 전송 암호화: 앱·복제·감시 접속은 TLS (pg_hba 의 hostssl)
+      - -c
+      - ssl=on
+      - -c
+      - ssl_cert_file=/etc/pg-tls/server.crt
+      - -c
+      - ssl_key_file=/etc/pg-tls/server.key
+      - -c
+      - ssl_min_protocol_version=TLSv1.2
+      - -c
+      - log_min_duration_statement=200
+      - -c
+      - log_connections=on
+      - -c
+      - log_disconnections=on
+    volumes:
+      - /srv/pg:/var/lib/postgresql/data
+      - ./pg-node.sh:/opt/yoe/pg-node.sh:ro
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+      - /srv/pg-tls:/etc/pg-tls:ro
+    shm_size: 256m
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -q"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.16.0
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: "postgresql://opsmon:${DB_MONITOR_PASSWORD}@127.0.0.1:5432/postgres?sslmode=disable"   # 같은 호스트 루프백
+    command: ["--web.listen-address=:9187"]
+
+  valkey:
+    image: valkey/valkey:8.0.1
+    profiles: ["cache"]
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - valkey-server
+      - --bind
+      - 0.0.0.0
+      - --port
+      - "6379"
+      - --requirepass
+      - ${CACHE_PASSWORD}
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+
+  valkey-exporter:
+    image: oliver006/redis_exporter:v1.66.0
+    profiles: ["cache"]
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: "redis://127.0.0.1:6379"
+      REDIS_PASSWORD: ${CACHE_PASSWORD}
+      REDIS_EXPORTER_WEB_LISTEN_ADDRESS: ":9121"

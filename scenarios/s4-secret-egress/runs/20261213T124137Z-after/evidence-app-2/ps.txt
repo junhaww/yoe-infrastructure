@@ -1,0 +1,25 @@
+   7079       1 root     Sun Dec 13 11:46:17 2026 /usr/bin/containerd
+   7692       1 _chrony  Sun Dec 13 11:46:22 2026 /usr/sbin/chronyd -F 1
+   7693    7692 _chrony  Sun Dec 13 11:46:22 2026 /usr/sbin/chronyd -F 1
+   8573       2 root     Sun Dec 13 11:46:49 2026 [kworker/u2:5-events_unbound]
+  39701       2 root     Sun Dec 13 12:16:45 2026 [kworker/u2:1-events_unbound]
+  41392       2 root     Sun Dec 13 12:25:52 2026 [kworker/0:1-events]
+  41531       2 root     Sun Dec 13 12:26:58 2026 [kworker/0:3-events]
+  43476       1 root     Sun Dec 13 12:29:24 2026 /usr/lib/systemd/systemd-journald
+  43551       2 root     Sun Dec 13 12:29:25 2026 [kworker/u2:3-writeback]
+  43553       1 root     Sun Dec 13 12:29:25 2026 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+  44046       2 root     Sun Dec 13 12:29:29 2026 [psimon]
+  44047       1 root     Sun Dec 13 12:29:29 2026 /usr/libexec/fwupd/fwupd
+  44084       1 root     Sun Dec 13 12:29:30 2026 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+  44098       1 syslog   Sun Dec 13 12:29:30 2026 /usr/sbin/rsyslogd -n -iNONE
+  44927       1 root     Sun Dec 13 12:29:39 2026 /usr/bin/containerd-shim-runc-v2 -namespace moby -id ad22663c3113d4a1066c5f722dc9fc4a5e5daacec00f6f660faba4a03ee0f757 -address /run/containerd/containerd.sock
+  44951   44927 10001    Sun Dec 13 12:29:39 2026 /usr/local/bin/python3.12 /usr/local/bin/uvicorn main:app --host 0.0.0.0 --port 8443 --workers 1 --no-access-log --timeout-keep-alive 5 --ssl-certfile /tls/server.crt --ssl-keyfile /tls/server.key
+  48559       2 root     Sun Dec 13 12:37:29 2026 [kworker/0:0-cgroup_destroy]
+  48983       2 root     Sun Dec 13 12:40:45 2026 [kworker/0:2-cgroup_destroy]
+  49750       1 ubuntu   Sun Dec 13 12:42:32 2026 /usr/lib/systemd/systemd --user
+  49751   49750 ubuntu   Sun Dec 13 12:42:32 2026 (sd-pam)
+  49820   44084 root     Sun Dec 13 12:42:33 2026 sshd: ubuntu [priv]
+  49868   49820 ubuntu   Sun Dec 13 12:42:33 2026 sshd: ubuntu@notty
+  49869   49868 ubuntu   Sun Dec 13 12:42:33 2026 bash -c ps -eo pid,ppid,user,lstart,cmd --sort=start_time | tail -n 25
+  49870   49869 ubuntu   Sun Dec 13 12:42:33 2026 ps -eo pid,ppid,user,lstart,cmd --sort=start_time
+  49871   49869 ubuntu   Sun Dec 13 12:42:33 2026 tail -n 25

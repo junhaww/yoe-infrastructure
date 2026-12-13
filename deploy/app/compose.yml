@@ -1,0 +1,16 @@
+name: yoe-app
+
+services:
+  api:
+    build: /opt/yoe/app
+    image: yoe-api:local
+    network_mode: host
+    restart: unless-stopped
+    env_file: /etc/yoe/node.env
+    volumes:
+      - /srv/app-tls:/tls:ro
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    stop_grace_period: 10s

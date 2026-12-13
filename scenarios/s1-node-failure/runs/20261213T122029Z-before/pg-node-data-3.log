@@ -1,0 +1,4 @@
+[pg-node] 2026-12-13T11:47:14Z node=data-3 initial_role=standby peers=172.29.9.21,172.29.9.22 primary_found=''
+[pg-node] 2026-12-13T11:47:14Z no data, waiting for a primary among 172.29.9.21,172.29.9.22
+[pg-node] 2026-12-13T11:47:24Z pg_basebackup from 172.29.9.21
+[pg-node] 2026-12-13T11:47:28Z clone complete (standby of 172.29.9.21)

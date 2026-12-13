@@ -1,0 +1,54 @@
+data.cloudstack_service_offering.data: Reading...
+data.cloudstack_service_offering.app: Reading...
+data.cloudstack_service_offering.mon: Reading...
+data.cloudstack_zone.this: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_zone.this: Read complete after 0s [id=00000000-0000-4000-8000-66195b1ee0e7]
+cloudstack_network.main: Refreshing state... [id=00000000-0000-4000-8000-e497197ba1f6]
+data.cloudstack_service_offering.app: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.data: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.mon: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=00000000-0000-4000-8000-df1ecc660fa8]
+cloudstack_instance.node["mon"]: Refreshing state... [id=00000000-0000-4000-8000-db0ff6e64520]
+cloudstack_instance.node["app-2"]: Refreshing state... [id=00000000-0000-4000-8000-55f9be359a81]
+cloudstack_instance.node["data-3"]: Refreshing state... [id=00000000-0000-4000-8000-4c87cd5ff784]
+cloudstack_instance.node["data-2"]: Refreshing state... [id=00000000-0000-4000-8000-bc5f9251334e]
+cloudstack_instance.node["data-1"]: Refreshing state... [id=00000000-0000-4000-8000-9911c42b9198]
+cloudstack_instance.node["app-1"]: Refreshing state... [id=00000000-0000-4000-8000-6b1692a6b4e2]
+cloudstack_ipaddress.service: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_ipaddress.admin: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_egress_firewall.main: Refreshing state... [id=00000000-0000-4000-8000-e497197ba1f6]
+cloudstack_loadbalancer_rule.api: Refreshing state... [id=00000000-0000-4000-8000-2a8ed72b0fdf]
+cloudstack_firewall.service: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_firewall.admin: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_port_forward.admin: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+terraform_data.provision["mon"]: Refreshing state... [id=00000000-0000-4000-8000-d535c1ca62ee]
+terraform_data.provision["data-1"]: Refreshing state... [id=00000000-0000-4000-8000-3c663420788b]
+terraform_data.provision["data-2"]: Refreshing state... [id=00000000-0000-4000-8000-cb3f061f3e3a]
+terraform_data.provision["data-3"]: Refreshing state... [id=00000000-0000-4000-8000-1c69d22ba08a]
+terraform_data.provision["app-2"]: Refreshing state... [id=00000000-0000-4000-8000-6b7d1c6a141b]
+terraform_data.provision["app-1"]: Refreshing state... [id=00000000-0000-4000-8000-a1bb989312fa]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # terraform_data.provision["mon"] must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-d535c1ca62ee" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+Plan: 1 to add, 0 to change, 1 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tf.plan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tf.plan"

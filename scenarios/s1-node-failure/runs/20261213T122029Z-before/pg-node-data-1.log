@@ -1,0 +1,7 @@
+[pg-node] 2026-12-13T11:47:16Z node=data-1 initial_role=primary peers=172.29.9.22,172.29.9.23 primary_found=''
+[pg-node] 2026-12-13T11:47:16Z no data, initial primary -> initdb (docker-entrypoint)
+[pg-node] 2026-12-13T12:26:47Z node=data-1 initial_role=primary peers=172.29.9.22,172.29.9.23 primary_found='172.29.9.22'
+[pg-node] 2026-12-13T12:26:47Z another node (172.29.9.22) is primary -> fence myself and rejoin as its standby
+[pg-node] 2026-12-13T12:26:47Z moving old data aside: /var/lib/postgresql/data/pgdata.fenced-20261213T122647Z
+[pg-node] 2026-12-13T12:26:47Z pg_basebackup from 172.29.9.22
+[pg-node] 2026-12-13T12:26:51Z clone complete (standby of 172.29.9.22)

@@ -1,0 +1,5 @@
+== 보너스: 결제 원장에 같은 실수를 하면?
+ERROR:  payments is append-only: TRUNCATE is not allowed
+CONTEXT:  PL/pgSQL function forbid_change() line 3 at RAISE
+ERROR:  payments is append-only: DELETE is not allowed
+CONTEXT:  PL/pgSQL function forbid_change() line 3 at RAISE

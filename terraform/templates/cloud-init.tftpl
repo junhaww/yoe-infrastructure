@@ -1,0 +1,25 @@
+#cloud-config
+hostname: ${hostname}
+# VNC 콘솔 비상 로그인용 비밀번호. SSH 비밀번호 로그인은 끈다.
+password: ${console_password}
+chpasswd:
+  expire: false
+ssh_pwauth: false
+disable_root: true
+ssh_authorized_keys:
+  - ${ssh_public_key}
+write_files:
+  - path: /etc/ssh/sshd_config.d/60-yoe.conf
+    permissions: '0644'
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      MaxAuthTries 3
+      LoginGraceTime 30
+  - path: /etc/yoe-role
+    permissions: '0644'
+    content: |
+      ${hostname}
+runcmd:
+  - [systemctl, restart, ssh]

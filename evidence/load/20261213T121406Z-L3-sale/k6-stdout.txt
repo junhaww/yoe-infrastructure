@@ -1,0 +1,17 @@
+
+{
+  "profile": "sale",
+  "base_url": "https://<service_ip>",
+  "requests": 16070,
+  "rps": 153.5403841749534,
+  "error_rate": 0,
+  "p95_ms": 38.483370449999995,
+  "read_p95_ms": 15.12017715,
+  "pay_p95_ms": 47.496204,
+  "pay_paid": 4611,
+  "pay_checking": null,
+  "pay_unavailable_503": null,
+  "pay_retries": null,
+  "order_create_fail": null,
+  "dropped_iterations": null
+}

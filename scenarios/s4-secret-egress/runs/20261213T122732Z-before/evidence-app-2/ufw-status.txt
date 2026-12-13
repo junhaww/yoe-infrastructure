@@ -1,0 +1,10 @@
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.0.2.0/24               
+[ 2] 22/tcp                     ALLOW IN    198.51.100.10                 
+[ 3] 22/tcp                     ALLOW IN    172.29.9.0/24            
+[ 4] 9100/tcp                   ALLOW IN    172.29.9.31              
+[ 5] 8443/tcp                   ALLOW IN    172.29.9.0/24            
+

@@ -1,0 +1,215 @@
+-- YoE 스키마 (관리자 postgres 로 실행. 테이블 소유자는 로그인 불가 역할 yoe_owner)
+-- 앱 계정 yoe 는 필요한 권한만 받는다: 결제 원장·접근 기록은 INSERT 만, 주문 상태는 트리거가 지키는 범위에서만 UPDATE.
+\set ON_ERROR_STOP on
+SET ROLE yoe_owner;
+
+-- ---------------------------------------------------------------------------
+-- 회원·상품
+-- ---------------------------------------------------------------------------
+CREATE TABLE users (
+    id            bigserial PRIMARY KEY,
+    email         text        NOT NULL UNIQUE,
+    password_hash text        NOT NULL,           -- scrypt
+    name_enc      bytea       NOT NULL,           -- AES-256-GCM (앱이 암호화)
+    phone_enc     bytea       NOT NULL,
+    address_enc   bytea       NOT NULL,
+    created_at    timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE products (
+    id          serial PRIMARY KEY,
+    name        text    NOT NULL,
+    category    text    NOT NULL,
+    price       integer NOT NULL CHECK (price > 0),
+    description text    NOT NULL DEFAULT '',
+    created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE variants (
+    id            serial PRIMARY KEY,
+    product_id    integer NOT NULL REFERENCES products (id),
+    size          text    NOT NULL,
+    color         text    NOT NULL,
+    stock         integer NOT NULL CHECK (stock >= 0),
+    initial_stock integer NOT NULL,
+    UNIQUE (product_id, size, color)
+);
+
+CREATE TABLE cart_items (
+    user_id    bigint  NOT NULL REFERENCES users (id),
+    variant_id integer NOT NULL REFERENCES variants (id),
+    qty        integer NOT NULL CHECK (qty BETWEEN 1 AND 10),
+    PRIMARY KEY (user_id, variant_id)
+);
+
+-- ---------------------------------------------------------------------------
+-- 주문 (상태 기계는 트리거가 강제한다)
+--   pending  → checking | cancelled          (결제 시작 = checking: PG 호출 전에 기록)
+--   checking → paid | failed | pending        (PG 결과로 확정. 응답을 못 받으면 대사 작업이 PG 에 조회)
+--   failed   → checking | cancelled          (고객이 다시 결제)
+--   paid, cancelled → 변경 불가
+-- ---------------------------------------------------------------------------
+CREATE TABLE orders (
+    id                  bigserial PRIMARY KEY,
+    user_id             bigint      NOT NULL REFERENCES users (id),
+    status              text        NOT NULL DEFAULT 'pending'
+                        CHECK (status IN ('pending', 'checking', 'paid', 'failed', 'cancelled')),
+    total               integer     NOT NULL CHECK (total > 0),
+    recipient_name_enc  bytea       NOT NULL,
+    recipient_phone_enc bytea       NOT NULL,
+    address_enc         bytea       NOT NULL,
+    created_at          timestamptz NOT NULL DEFAULT now(),
+    updated_at          timestamptz NOT NULL DEFAULT now(),
+    paid_at             timestamptz
+);
+CREATE INDEX orders_user_idx ON orders (user_id, created_at DESC);
+CREATE INDEX orders_open_idx ON orders (status, created_at) WHERE status IN ('pending', 'checking');
+
+CREATE TABLE order_items (
+    order_id   bigint  NOT NULL REFERENCES orders (id),
+    variant_id integer NOT NULL REFERENCES variants (id),
+    qty        integer NOT NULL CHECK (qty > 0),
+    unit_price integer NOT NULL CHECK (unit_price > 0),
+    PRIMARY KEY (order_id, variant_id)
+);
+
+-- ---------------------------------------------------------------------------
+-- 결제 원장: 추가만 가능 (수정·삭제·TRUNCATE 거부), 해시 체인으로 위변조 탐지
+-- ---------------------------------------------------------------------------
+CREATE TABLE payments (
+    id              bigserial PRIMARY KEY,
+    order_id        bigint      NOT NULL REFERENCES orders (id),
+    status          text        NOT NULL CHECK (status IN ('approved', 'declined')),
+    amount          integer     NOT NULL CHECK (amount > 0),
+    pg_tx_id        text,
+    idempotency_key text        NOT NULL,
+    source          text        NOT NULL DEFAULT 'api' CHECK (source IN ('api', 'reconcile')),
+    created_at      timestamptz NOT NULL DEFAULT now(),
+    chain_seq       bigint      NOT NULL UNIQUE,   -- 체인 순번: 잠금 안에서 매긴다 (id 는 잠금 전에 정해져 순서가 다를 수 있다)
+    prev_hash       bytea       NOT NULL,
+    row_hash        bytea       NOT NULL
+);
+-- 중복 결제 방지의 마지막 방어선: 주문 하나에 승인된 결제는 1건만 존재할 수 있다
+CREATE UNIQUE INDEX payments_one_approved_per_order ON payments (order_id) WHERE status = 'approved';
+CREATE UNIQUE INDEX payments_pg_tx_unique ON payments (pg_tx_id) WHERE pg_tx_id IS NOT NULL;
+
+CREATE TABLE ledger_chain_head (
+    id        integer PRIMARY KEY CHECK (id = 1),
+    last_hash bytea   NOT NULL,
+    rows      bigint  NOT NULL
+);
+INSERT INTO ledger_chain_head VALUES (1, sha256('YoE-ledger-genesis'::bytea), 0);
+
+CREATE FUNCTION payments_chain() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+    head ledger_chain_head%ROWTYPE;
+BEGIN
+    -- 체인 머리를 잠가 결제 기록을 한 줄로 세운다 (일 500건 규모에서 충분)
+    SELECT * INTO head FROM ledger_chain_head WHERE id = 1 FOR UPDATE;
+    NEW.chain_seq := head.rows + 1;
+    NEW.prev_hash := head.last_hash;
+    NEW.row_hash := sha256(head.last_hash || convert_to(concat_ws('|',
+        NEW.chain_seq, NEW.id, NEW.order_id, NEW.status, NEW.amount, coalesce(NEW.pg_tx_id, ''),
+        NEW.idempotency_key, NEW.source, to_char(NEW.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US')), 'UTF8'));
+    UPDATE ledger_chain_head SET last_hash = NEW.row_hash, rows = rows + 1 WHERE id = 1;
+    RETURN NEW;
+END $$;
+CREATE TRIGGER payments_chain BEFORE INSERT ON payments FOR EACH ROW EXECUTE FUNCTION payments_chain();
+
+CREATE FUNCTION forbid_change() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION '% is append-only: % is not allowed', TG_TABLE_NAME, TG_OP USING ERRCODE = 'insufficient_privilege';
+END $$;
+CREATE TRIGGER payments_append_only BEFORE UPDATE OR DELETE ON payments FOR EACH ROW EXECUTE FUNCTION forbid_change();
+CREATE TRIGGER payments_no_truncate BEFORE TRUNCATE ON payments FOR EACH STATEMENT EXECUTE FUNCTION forbid_change();
+
+-- 원장 검증: 체인을 처음부터 다시 계산해 깨진 첫 행을 돌려준다
+CREATE FUNCTION verify_payment_chain(OUT ok boolean, OUT checked bigint, OUT first_bad_id bigint)
+LANGUAGE plpgsql STABLE AS $$
+DECLARE
+    prev bytea := sha256('YoE-ledger-genesis'::bytea);
+    r payments%ROWTYPE;
+    h bytea;
+BEGIN
+    ok := true; checked := 0; first_bad_id := NULL;
+    FOR r IN SELECT * FROM payments ORDER BY chain_seq LOOP
+        h := sha256(prev || convert_to(concat_ws('|', r.chain_seq, r.id, r.order_id, r.status, r.amount, coalesce(r.pg_tx_id, ''),
+             r.idempotency_key, r.source, to_char(r.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US')), 'UTF8'));
+        checked := checked + 1;
+        IF r.chain_seq <> checked OR r.prev_hash <> prev OR r.row_hash <> h THEN
+            ok := false; first_bad_id := r.id; RETURN;
+        END IF;
+        prev := r.row_hash;
+    END LOOP;
+    IF prev <> (SELECT last_hash FROM ledger_chain_head WHERE id = 1) THEN
+        ok := false;
+    END IF;
+END $$;
+
+-- 주문 보호: 금액·주인 변경 금지, 허용된 상태 전이만, 'paid' 는 승인된 결제가 원장에 있고 금액이 같아야만
+CREATE FUNCTION orders_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.total <> OLD.total OR NEW.user_id <> OLD.user_id OR NEW.created_at <> OLD.created_at THEN
+        RAISE EXCEPTION 'order % : total/user/created_at are immutable', OLD.id USING ERRCODE = 'check_violation';
+    END IF;
+    IF NEW.status <> OLD.status AND NOT (
+        (OLD.status = 'pending'  AND NEW.status IN ('checking', 'cancelled')) OR
+        (OLD.status = 'checking' AND NEW.status IN ('paid', 'failed', 'pending')) OR
+        (OLD.status = 'failed'   AND NEW.status IN ('checking', 'cancelled'))) THEN
+        RAISE EXCEPTION 'order % : transition % -> % not allowed', OLD.id, OLD.status, NEW.status USING ERRCODE = 'check_violation';
+    END IF;
+    IF NEW.status = 'paid' AND OLD.status <> 'paid' AND NOT EXISTS (
+        SELECT 1 FROM payments p WHERE p.order_id = NEW.id AND p.status = 'approved' AND p.amount = NEW.total) THEN
+        RAISE EXCEPTION 'order % : no approved payment with matching amount', OLD.id USING ERRCODE = 'check_violation';
+    END IF;
+    NEW.updated_at := now();
+    RETURN NEW;
+END $$;
+CREATE TRIGGER orders_guard BEFORE UPDATE ON orders FOR EACH ROW EXECUTE FUNCTION orders_guard();
+CREATE TRIGGER orders_no_delete BEFORE DELETE ON orders FOR EACH ROW EXECUTE FUNCTION forbid_change();
+
+-- ---------------------------------------------------------------------------
+-- 접근 기록 (개인정보 처리 기록): 추가만 가능, 보존 정책 1년 이상
+-- ---------------------------------------------------------------------------
+CREATE TABLE access_log (
+    id           bigserial PRIMARY KEY,
+    at           timestamptz NOT NULL DEFAULT now(),
+    actor        text        NOT NULL,      -- user:<id> | system:<job> | ops:<name>
+    action       text        NOT NULL,      -- login_ok, login_fail, pii_view, order_create, payment, ...
+    target_user  bigint,
+    target_order bigint,
+    ip           inet,
+    node         text,
+    detail       text
+);
+CREATE INDEX access_log_at_idx ON access_log (at);
+CREATE TRIGGER access_log_append_only BEFORE UPDATE OR DELETE ON access_log FOR EACH ROW EXECUTE FUNCTION forbid_change();
+COMMENT ON TABLE access_log IS 'retention: >= 365 days (개인정보의 안전성 확보조치 기준 제8조). 삭제는 보존 기간이 지난 파티션 단위로만, 관리자 절차로.';
+COMMENT ON TABLE payments IS 'retention: 5 years (대금결제 기록). append-only + hash chain.';
+
+-- 백업·복구 훈련에서 RPO 를 재기 위한 표지 행
+CREATE TABLE drill_markers (
+    id         bigserial PRIMARY KEY,
+    note       text        NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+
+RESET ROLE;
+
+-- ---------------------------------------------------------------------------
+-- 앱 계정 권한 (최소 권한)
+-- ---------------------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO yoe;
+GRANT SELECT ON products, variants TO yoe;
+GRANT UPDATE (stock) ON variants TO yoe;
+GRANT SELECT, INSERT ON users TO yoe;
+GRANT SELECT, INSERT, UPDATE, DELETE ON cart_items TO yoe;
+GRANT SELECT, INSERT ON orders, order_items TO yoe;
+GRANT UPDATE (status, paid_at, updated_at) ON orders TO yoe;
+GRANT SELECT, INSERT ON payments TO yoe;
+GRANT INSERT ON access_log TO yoe;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO yoe;
+GRANT EXECUTE ON FUNCTION verify_payment_chain() TO yoe, opsmon;
+-- 결제 전 동기 standby 수 확인(fail-closed)에 필요한 통계 조회 권한
+GRANT pg_read_all_stats TO yoe;
+GRANT SELECT, INSERT ON drill_markers TO yoe;

@@ -1,0 +1,37 @@
+digraph G {
+  graph [rankdir=LR, fontname="Noto Sans CJK KR", fontsize=12, nodesep=0.3, ranksep=0.6, pad=0.3, bgcolor="white", newrank=true];
+  node  [fontname="Noto Sans CJK KR", fontsize=10.5, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#5b6b7f", penwidth=1.2];
+  edge  [fontname="Noto Sans CJK KR", fontsize=9, color="#5b6b7f", arrowsize=0.7];
+
+  user [label="고객 브라우저 / k6\n(학교 VPN 192.0.2.0/24)", fillcolor="#eef3fb"];
+  ops  [label="운영자 PC\nTerraform · ssh\ntools/apply.sh (승인 기록)", fillcolor="#eef3fb"];
+
+  subgraph cluster_sc {
+    label="Solid Cloud (CloudStack) · Zone LAB · Small 6대 = 6 vCPU / 12GB"; fontsize=11; color="#9aa7b8"; style="rounded,dashed";
+    subgraph cluster_vr {
+      label="가상 라우터 (Terraform 관리)"; color="#c9a227"; style="rounded"; fontsize=10.5;
+      svcip [label="서비스 IP :443 (HTTPS 통과)\nHAProxy leastconn + 헬스체크\n방화벽: VPN 대역만", fillcolor="#fff7df"];
+      admip [label="관리 IP\n:2201~2231 SSH · :3000/9090/9093\n방화벽: VPN 대역만", fillcolor="#fff7df"];
+    }
+    subgraph cluster_net {
+      label="격리 네트워크 172.29.9.0/24 · ufw 역할별 최소 포트 · Egress 허용 목록(S4)"; color="#5b8def"; style="rounded"; fontsize=10.5;
+      app1 [label="app-1 .11\nFastAPI (TLS 종료)\n주문·결제·대사", fillcolor="#e8f5ec"];
+      app2 [label="app-2 .12\nFastAPI (TLS 종료)", fillcolor="#e8f5ec"];
+      d1 [label="data-1 .21\nPostgreSQL 16 (TLS)\n+ Valkey 캐시", fillcolor="#fdecec"];
+      d2 [label="data-2 .22\nPostgreSQL 16", fillcolor="#fdecec"];
+      d3 [label="data-3 .23\nPostgreSQL 16", fillcolor="#fdecec"];
+      mon [label="mon .31\nPrometheus·Alertmanager·Grafana\nDB 감시기(승격·재지정)\n백업 5분 · 모의 PG :9400\n접근 기록 수집(S3)", fillcolor="#efeafd"];
+    }
+  }
+  pc_bk [label="PC 오프사이트 백업\n(3-2-1 의 1)", shape=folder, fillcolor="#f4f6f8"];
+
+  user -> svcip [label="HTTPS"];
+  ops -> admip;
+  svcip -> app1; svcip -> app2;
+  app1 -> d1 [label="쓰기 (primary 자동 탐색)"]; app2 -> d1;
+  app1 -> mon [label="결제 승인 (멱등키)", style=dashed];
+  d1 -> d2 [label="동기 복제\nANY 1 of 2", color="#c0392b", fontcolor="#c0392b"];
+  d1 -> d3 [color="#c0392b"];
+  mon -> pc_bk [label="backup-pull", style=dotted];
+  { rank=same; d1; d2; d3; }
+}

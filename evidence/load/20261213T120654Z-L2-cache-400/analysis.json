@@ -1,0 +1,24 @@
+{
+  "test_start_utc": "2026-12-13T12:06:57.000Z",
+  "test_end_utc": "2026-12-13T12:12:53.000Z",
+  "requests": 98582,
+  "failed": 0,
+  "error_rate": 0.0,
+  "availability_during_test": 1.0,
+  "inject_utc": null,
+  "first_failure_utc": null,
+  "last_failure_utc": null,
+  "detect_gap_s": null,
+  "error_window_s": 0.0,
+  "impact_from_inject_s": null,
+  "failed_after_inject": 0,
+  "phase_before": null,
+  "phase_during": null,
+  "phase_after": null,
+  "overall": {
+    "requests": 98582,
+    "p50_ms": 13.26,
+    "p95_ms": 47.02,
+    "p99_ms": 111.21
+  }
+}

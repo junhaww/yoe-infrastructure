@@ -1,0 +1,6 @@
+{"ts": "2026-12-13T11:47:46.286+00:00", "event": "watchdog_start", "auto": false, "nodes": {"data-1": "172.29.9.21", "data-2": "172.29.9.22", "data-3": "172.29.9.23"}, "interval": 2.0, "threshold": 3}
+{"ts": "2026-12-13T11:47:46.384+00:00", "event": "roles_changed", "auto": false, "roles": {"data-1": "primary", "data-2": "standby", "data-3": "standby"}, "sync_standbys": 2}
+{"ts": "2026-12-13T12:21:47.431+00:00", "event": "roles_changed", "auto": false, "roles": {"data-1": null, "data-2": "standby", "data-3": "standby"}, "sync_standbys": 0}
+{"ts": "2026-12-13T12:21:55.550+00:00", "event": "manual_action_required", "auto": false, "candidates": ["data-2", "data-3"], "missing_checks": 3}
+{"ts": "2026-12-13T12:22:07.699+00:00", "event": "roles_changed", "auto": false, "roles": {"data-1": null, "data-2": "primary", "data-3": "standby"}, "sync_standbys": 0}
+{"ts": "2026-12-13T12:26:53.577+00:00", "event": "roles_changed", "auto": false, "roles": {"data-1": "standby", "data-2": "primary", "data-3": "standby"}, "sync_standbys": 2}

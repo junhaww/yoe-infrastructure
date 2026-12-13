@@ -1,0 +1,1 @@
+INVALID: check.sh 버그(백업 주기 권한, RTO 주석 파싱, curl exit 23) 상태로 실행된 결과. 20261213T120621Z-before 가 유효한 before 결과.

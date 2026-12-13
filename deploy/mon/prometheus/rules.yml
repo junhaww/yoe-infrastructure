@@ -1,0 +1,165 @@
+groups:
+  # ---------------------------------------------------------------------------
+  # SLI 기록 규칙
+  #   가용성 SLI = /api/* 요청 중 5xx 가 아닌 비율               (SLO 99.9%)
+  #   결제 SLI   = 결제 API 요청 중 5xx 가 아닌 비율 (402 거절은 정상) (SLO 99.9%)
+  #   조회 지연 SLI = 상품 조회 p95                              (SLO 300ms 이하)
+  #   결제 지연 SLI = 결제 API p95 (동기 복제 + 모의 PG 포함)      (SLO 1s 이하)
+  # ---------------------------------------------------------------------------
+  - name: yoe-sli
+    rules:
+      - record: yoe:requests:rate1m
+        expr: sum(rate(yoe_http_requests_total{route=~"/api/.*"}[1m]))
+      - record: yoe:errors:rate1m
+        expr: sum(rate(yoe_http_requests_total{route=~"/api/.*",status=~"5.."}[1m])) or vector(0)
+      - record: yoe:error_ratio:rate1m
+        expr: yoe:errors:rate1m / clamp_min(yoe:requests:rate1m, 1e-9)
+      - record: yoe:error_ratio:rate5m
+        expr: |
+          (sum(rate(yoe_http_requests_total{route=~"/api/.*",status=~"5.."}[5m])) or vector(0))
+          / clamp_min(sum(rate(yoe_http_requests_total{route=~"/api/.*"}[5m])), 1e-9)
+      - record: yoe:error_ratio:rate1h
+        expr: |
+          (sum(rate(yoe_http_requests_total{route=~"/api/.*",status=~"5.."}[1h])) or vector(0))
+          / clamp_min(sum(rate(yoe_http_requests_total{route=~"/api/.*"}[1h])), 1e-9)
+      - record: yoe:latency_p95:read
+        expr: histogram_quantile(0.95, sum by (le) (rate(yoe_http_request_duration_seconds_bucket{method="GET",route=~"/api/products.*"}[1m])))
+      - record: yoe:latency_p95:pay
+        expr: histogram_quantile(0.95, sum by (le) (rate(yoe_http_request_duration_seconds_bucket{route="/api/orders/{oid}/pay"}[1m])))
+      - record: yoe:pay_error_ratio:rate5m
+        expr: |
+          (sum(rate(yoe_http_requests_total{route="/api/orders/{oid}/pay",status=~"5.."}[5m])) or vector(0))
+          / clamp_min(sum(rate(yoe_http_requests_total{route="/api/orders/{oid}/pay"}[5m])), 1e-9)
+      - record: yoe:cache_hit_ratio:rate1m
+        expr: |
+          sum(rate(yoe_cache_requests_total{result="hit"}[1m]))
+          / clamp_min(sum(rate(yoe_cache_requests_total{result=~"hit|miss"}[1m])), 1e-9)
+
+  - name: yoe-alerts
+    rules:
+      # --- 가용성 -----------------------------------------------------------
+      - alert: NodeDown
+        expr: up{job="node"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations: { summary: "노드 {{ $labels.host }} 응답 없음" }
+
+      - alert: AppInstanceDown
+        expr: up{job="app"} == 0 or probe_success{job="probe-health"} == 0
+        for: 10s
+        labels: { severity: critical }
+        annotations: { summary: "API 인스턴스 {{ $labels.instance }} 중단" }
+
+      - alert: PostgresPrimaryMissing
+        expr: max(yoe_pg_primary_count) == 0
+        for: 5s
+        labels: { severity: critical }
+        annotations: { summary: "쓰기 가능한 DB(primary)가 없음 - 예약 불가" }
+
+      - alert: PostgresSplitBrain
+        expr: max(yoe_pg_primary_count) > 1
+        labels: { severity: critical }
+        annotations: { summary: "primary 가 2개 - 쓰기 분기 위험" }
+
+      - alert: PostgresNoStandby
+        expr: max(yoe_pg_standby_count) == 0
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "standby 없음 - DB 이중화가 깨진 상태" }
+
+      - alert: PostgresSyncStandbyMissing
+        expr: max(yoe_pg_primary_count) == 1 and max(yoe_pg_sync_standby_count) == 0
+        for: 5s
+        labels: { severity: critical }
+        annotations: { summary: "동기 standby 0대 - 결제 중단(fail-closed). 조회·장바구니는 정상" }
+
+      - alert: PostgresOneSyncStandbyLeft
+        expr: max(yoe_pg_sync_standby_count) == 1
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "동기 standby 1대만 남음 - 1대 더 잃으면 결제 중단" }
+
+      - alert: PostgresReplicationLagHigh
+        expr: max(yoe_pg_replay_lag_bytes) > 16 * 1024 * 1024
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "복제 지연 {{ $value | humanize1024 }}B" }
+
+      - alert: CacheDown
+        expr: redis_up == 0 or up{job="valkey"} == 0
+        for: 10s
+        labels: { severity: warning }
+        annotations: { summary: "캐시 중단 - 앱은 DB 로 우회 (성능 저하)" }
+
+      # --- SLO -------------------------------------------------------------
+      - alert: HighErrorRate
+        expr: yoe:error_ratio:rate1m > 0.05 and yoe:requests:rate1m > 1
+        for: 30s
+        labels: { severity: critical }
+        annotations: { summary: "5xx 비율 {{ $value | humanizePercentage }}" }
+
+      - alert: ErrorBudgetFastBurn
+        # 99.9% SLO 의 오류 예산을 14.4배 속도로 소진 (30일 예산의 2%를 1시간에)
+        expr: yoe:error_ratio:rate5m > (14.4 * 0.001) and yoe:error_ratio:rate1h > (14.4 * 0.001)
+        labels: { severity: critical }
+        annotations: { summary: "오류 예산 급속 소진" }
+
+      - alert: ReadLatencyHigh
+        expr: yoe:latency_p95:read > 0.3
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "조회 p95 {{ $value | humanizeDuration }} (목표 300ms)" }
+
+      - alert: PayLatencyHigh
+        expr: yoe:latency_p95:pay > 1
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "결제 p95 {{ $value | humanizeDuration }} (목표 1s)" }
+
+      # --- 자원 -------------------------------------------------------------
+      - alert: HostCpuHigh
+        expr: 1 - avg by (host) (rate(node_cpu_seconds_total{mode="idle"}[1m])) > 0.85
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.host }} CPU {{ $value | humanizePercentage }}" }
+
+      - alert: HostDiskFilling
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.host }} 디스크 여유 15% 미만" }
+
+      # --- 결제 정확성 -------------------------------------------------------
+      - alert: DuplicateChargeDetected
+        expr: max(yoe_mockpg_max_approvals_per_order) > 1
+        labels: { severity: critical }
+        annotations: { summary: "PG 에 같은 주문의 승인이 2건 이상 - 중복 결제" }
+
+      - alert: PaymentsStuckChecking
+        expr: sum(increase(yoe_payments_total{result=~"checking|pg_timeout|commit_unconfirmed"}[5m])) > 0 and sum(increase(yoe_reconcile_total[10m])) == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "결제 확인 중 주문이 생겼는데 대사 작업이 처리하지 못하고 있음" }
+
+      - alert: AuditWriteFailing
+        expr: sum(increase(yoe_audit_write_failures_total[5m])) > 0
+        labels: { severity: warning }
+        annotations: { summary: "접근 기록 쓰기 실패 {{ $value }}건 (규제 요건)" }
+
+      # --- 백업 -------------------------------------------------------------
+      - alert: BackupStale
+        expr: time() - yoe_backup_last_success_timestamp_seconds > 900
+        for: 1m
+        labels: { severity: warning }
+        annotations: { summary: "마지막 백업 성공이 15분 넘게 지남 (RPO 목표 위반 위험)" }
+
+      # --- 보안 (S4) --------------------------------------------------------
+      - alert: UnexpectedEgress
+        expr: max by (host, dst) (yoe_egress_unexpected_connections{dst!="none"}) > 0
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.host }} 에서 허용 목록 밖 목적지 {{ $labels.dst }} 로 통신" }
+
+      - alert: EgressBlocked
+        expr: increase(yoe_egress_ufw_blocked_total[2m]) > 0
+        labels: { severity: warning }
+        annotations: { summary: "{{ $labels.host }} 아웃바운드 차단 {{ $value }}건" }

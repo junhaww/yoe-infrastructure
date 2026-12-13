@@ -1,0 +1,2 @@
+FAILED: apply 중 mon provisioner 의 SSH 세션이 설치 완료(11:39:52Z) 직후 종료 상태 없이 끊김 ("remote command exited without exit status").
+mon 안의 설치는 provision=ok 로 끝났으나 측정이 중단돼 무효. 다음 회차로 다시 측정.

@@ -1,0 +1,83 @@
+# push / PR 마다 코드 점검을 자동으로 돌린다. apply 는 하지 않는다.
+# (Solid Cloud 는 VPN 안이라 GitHub 호스팅 러너가 닿지 않는다. plan/apply 는 사람이 VPN 에 연결한 PC 에서
+#  plan 을 읽고 확인한 뒤 실행한다 → 변경 승인 기록은 PR 리뷰와 evidence/ 의 plan 출력으로 남긴다.)
+name: iac-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: fmt
+        run: terraform fmt -check -recursive -diff
+      - name: init (no backend)
+        run: terraform init -backend=false -input=false
+      - name: validate
+        run: terraform validate
+      - name: test (mock provider, 자격증명 불필요)
+        run: terraform test
+      - uses: terraform-linters/setup-tflint@v4
+        with:
+          tflint_version: v0.53.0
+      - name: tflint
+        run: tflint --init && tflint --format compact
+
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy config scan (Terraform, Dockerfile, compose)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: "1"
+          trivyignores: .trivyignore
+      - name: Checkov (Dockerfile, GitHub Actions, secrets)
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          framework: dockerfile,github_actions,secrets
+          quiet: true
+          compact: true
+      - name: gitleaks (커밋 이력 전체)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.21.2 \
+            git /repo --config /repo/.gitleaks.toml --redact --no-banner
+
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install conftest
+        run: |
+          curl -sSL https://github.com/open-policy-agent/conftest/releases/download/v0.56.0/conftest_0.56.0_Linux_x86_64.tar.gz \
+            | tar xz conftest && sudo mv conftest /usr/local/bin/
+      - name: policy unit tests (규칙 위반 입력이 실제로 걸러지는지)
+        run: conftest verify -p terraform/policy
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shellcheck
+        run: |
+          pip install shellcheck-py==0.10.0.1
+          shellcheck -S warning $(git ls-files '*.sh')
+      - name: python syntax
+        run: python -m py_compile app/main.py deploy/mon/ops/*.py measure/*.py scenarios/lib/*.py deploy/common/egress-watch.py

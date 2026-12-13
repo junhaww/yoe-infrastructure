@@ -1,0 +1,23 @@
+# gitleaks 설정: 기본 규칙 + 이 서비스의 키 형식(yoe_live_...) 규칙
+title = "yoe gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "yoe-payment-key"
+description = "YoE payment (PG) key"
+regex = '''yoe_live_[A-Za-z0-9_]{16,}'''
+keywords = ["yoe_live_"]
+
+[[rules]]
+id = "yoe-env-password"
+description = "Password-like value in env/tfvars files"
+regex = '''(?i)(password|secret|api_key|secret_key)\s*=\s*"?([A-Za-z0-9_\-]{12,})"?'''
+secretGroup = 2
+keywords = ["password", "secret", "api_key"]
+
+[allowlist]
+description = "예시 파일의 자리표시자와 테스트 고정값"
+regexes = ['''REPLACE_ME[A-Za-z0-9_]*''']
+paths = ['''terraform/policy/tests/.*''', '''terraform/tests/.*''']

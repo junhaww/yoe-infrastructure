@@ -1,0 +1,39 @@
+{
+  "test_start_utc": "2026-12-13T12:20:41.000Z",
+  "test_end_utc": "2026-12-13T12:24:50.000Z",
+  "requests": 13827,
+  "failed": 6184,
+  "error_rate": 0.447241,
+  "availability_during_test": 0.552759,
+  "inject_utc": "2026-12-13T12:21:40.207Z",
+  "first_failure_utc": "2026-12-13T12:21:46.499Z",
+  "last_failure_utc": "2026-12-13T12:24:49.457Z",
+  "detect_gap_s": 6.29,
+  "error_window_s": 182.96,
+  "impact_from_inject_s": 189.25,
+  "failed_after_inject": 6184,
+  "phase_before": {
+    "requests": 2297,
+    "p50_ms": 22.11,
+    "p95_ms": 45.11,
+    "p99_ms": 87.99
+  },
+  "phase_during": {
+    "requests": 11400,
+    "p50_ms": 16.5,
+    "p95_ms": 80.92,
+    "p99_ms": 3015.15
+  },
+  "phase_after": {
+    "requests": 0,
+    "p50_ms": null,
+    "p95_ms": null,
+    "p99_ms": null
+  },
+  "overall": {
+    "requests": 13827,
+    "p50_ms": 16.75,
+    "p95_ms": 53.3,
+    "p99_ms": 3014.41
+  }
+}

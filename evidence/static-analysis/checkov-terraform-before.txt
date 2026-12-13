@@ -1,0 +1,4 @@
+checkov 3.4.14, framework=terraform
+결과: {"passed": 0, "failed": 0, "resource_count": 0}
+해석: Checkov 기본 정책에는 cloudstack provider 자원 규칙이 없어 자원 0개로 인식된다.
+      → Terraform 보안 점검은 tflint + 직접 작성한 Conftest 정책(policy/)으로 보완한다.

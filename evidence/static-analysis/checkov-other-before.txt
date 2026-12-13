@@ -1,0 +1,33 @@
+dockerfile scan results:
+
+Passed checks: 75, Failed checks: 2, Skipped checks: 0
+
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	FAILED for resource: /deploy/mon/ops/Dockerfile.
+	File: /deploy/mon/ops/Dockerfile:1-6
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	FAILED for resource: /deploy/mon/ops/Dockerfile.
+	File: /deploy/mon/ops/Dockerfile:1-6
+secrets scan results:
+
+Passed checks: 0, Failed checks: 6, Skipped checks: 0
+
+Check: CKV_SECRET_6: "Base64 High Entropy String"
+	FAILED for resource: f2607b137f446edab104b599b288baa5d71d1168
+	File: /terraform/tests/plan.tftest.hcl:20-21
+Check: CKV_SECRET_6: "Base64 High Entropy String"
+	FAILED for resource: c7a84ed914a50c6e7d4390cd9f52ffea66d07bd1
+	File: /terraform/tests/plan.tftest.hcl:21-22
+Check: CKV_SECRET_6: "Base64 High Entropy String"
+	FAILED for resource: f2552a9d6010e7e0007d2dd7ac78266cc55351f3
+	File: /terraform/tests/plan.tftest.hcl:23-24
+Check: CKV_SECRET_6: "Base64 High Entropy String"
+	FAILED for resource: 88d2f837b7387e6093c0d24633566204b0ad0eee
+	File: /terraform/tests/plan.tftest.hcl:24-25
+Check: CKV_SECRET_6: "Base64 High Entropy String"
+	FAILED for resource: 48c3d3eee171735f1b84c2869368d615ee285403
+	File: /terraform/tests/plan.tftest.hcl:25-26
+Check: CKV_SECRET_6: "Base64 High Entropy String"
+	FAILED for resource: eaba1683b48eafee1c4d5be4c473d74a45313738
+	File: /terraform/tests/plan.tftest.hcl:26-27
+

@@ -1,0 +1,5 @@
+3 issue(s) found:
+
+outputs.tf:16:1: Notice - `grafana_url` output has no description (terraform_documented_outputs)
+outputs.tf:20:1: Notice - `prometheus_url` output has no description (terraform_documented_outputs)
+main.tf:1:1: Warning - Module should include a main.tf file as the primary entrypoint (terraform_standard_module_structure)

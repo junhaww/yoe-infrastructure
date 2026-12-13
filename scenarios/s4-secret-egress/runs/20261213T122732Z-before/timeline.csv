@@ -1,0 +1,11 @@
+ts_utc,actor,event,detail
+2026-12-13T12:27:32.931Z,system,precheck,"mode=before target=app-2 strict_egress=false"
+2026-12-13T12:27:42.264Z,system,leak_commit_check,"gitleaks exit=1"
+2026-12-13T12:27:45.244Z,system,sink_ready,"mon:4444 (simulated attacker server, records size/time only)"
+2026-12-13T12:27:46.446Z,system,inject,"start beacon on app-2 -> 172.29.9.31:4444 every 5s"
+2026-12-13T12:27:47.553Z,system,external_port_check,"github.com:22 from app-2 => open"
+2026-12-13T12:28:01.995Z,auto,detected:UnexpectedEgress,"Prometheus ALERTS"
+2026-12-13T12:28:02.066Z,human,ack_alert,"operator acknowledged UnexpectedEgress"
+2026-12-13T12:28:07.531Z,human,evidence_collected,"ss, process list, journal, ufw status"
+2026-12-13T12:28:08.285Z,human,contain_done,"stopped beacon unit, host egress deny 172.29.9.31:4444"
+2026-12-13T12:28:13.384Z,system,cleanup_done,"sim units removed, temporary ufw rules removed"

@@ -1,0 +1,22 @@
+-- 테스트용 상품 데이터 (가상 브랜드 YoE). 회원은 앱이 첫 기동 때 암호화해서 넣는다.
+\set ON_ERROR_STOP on
+SET ROLE yoe_owner;
+INSERT INTO products (name, category, price, description) VALUES
+  ('오버핏 코튼 셔츠',        'top',    49000, '데일리 코튼 100%'),
+  ('와이드 데님 팬츠',        'bottom', 59000, '중청 워싱'),
+  ('울 블렌드 코트',          'outer', 189000, '울 60%'),
+  ('니트 가디건',            'top',    69000, '라운드넥 가디건'),
+  ('코듀로이 셋업 재킷',      'outer', 129000, '세미 오버핏'),
+  ('스트레이트 슬랙스',       'bottom', 55000, '사계절 원단'),
+  ('그래픽 반팔 티셔츠',      'top',    29000, '프린팅 티'),
+  ('후드 집업',              'top',    79000, '기모 안감'),
+  ('플리츠 롱 스커트',        'bottom', 62000, '미디 기장'),
+  ('패딩 베스트',            'outer',  99000, '경량 충전재'),
+  ('린넨 블렌드 셔츠',        'top',    52000, '여름 시즌'),
+  ('카고 조거 팬츠',          'bottom', 58000, '밴딩 허리');
+INSERT INTO variants (product_id, size, color, stock, initial_stock)
+SELECT p.id, s.size, c.color, 500, 500
+FROM products p
+CROSS JOIN (VALUES ('S'), ('M'), ('L')) AS s(size)
+CROSS JOIN (VALUES ('black'), ('ivory')) AS c(color);
+RESET ROLE;

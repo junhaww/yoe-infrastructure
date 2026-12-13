@@ -1,0 +1,15 @@
+{
+  "confirmed_by_client": 4611,
+  "lost_confirmed_payments": [],
+  "duplicate_charges_pg": [],
+  "duplicate_approved_db": [],
+  "amount_mismatch_order_vs_payment": [],
+  "amount_mismatch_pg_vs_db": [],
+  "pg_approved_not_in_db": [],
+  "paid_without_payment": [],
+  "orders_still_checking": [],
+  "ledger_chain_ok": true,
+  "ledger_rows_checked": 45579,
+  "db_paid_orders": 45579,
+  "pg_approved_orders": 45579
+}

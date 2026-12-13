@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoE</title>
+<style>
+  :root { --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --bg:#fafaf8; --accent:#2b2b2b; --ok:#1e7a46; --bad:#b3261e; --warn:#9a6700; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; color:var(--fg); background:var(--bg); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:16px 28px; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; }
+  .logo { font-size:22px; font-weight:800; letter-spacing:.5px; cursor:pointer; }
+  nav button { background:none; border:0; font-size:14px; margin-left:16px; cursor:pointer; color:var(--fg); }
+  main { max-width:1040px; margin:24px auto; padding:0 20px; }
+  .note { font-size:12px; color:var(--muted); margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px; cursor:pointer; }
+  .thumb { height:170px; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; font-size:40px; color:#fff; }
+  .name { font-weight:600; } .price { margin-top:4px; } .muted { color:var(--muted); font-size:13px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
+  select, input { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; }
+  .btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-size:14px; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--fg); border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; } td, th { padding:8px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+  #msg { min-height:22px; margin-bottom:10px; font-size:14px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  footer { color:var(--muted); font-size:12px; text-align:center; margin:30px 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="go('list')">YoE</div>
+  <nav>
+    <button onclick="go('list')">SHOP</button>
+    <button onclick="go('cart')">CART</button>
+    <button onclick="go('orders')">ORDERS</button>
+    <button id="authbtn" onclick="go('login')">LOGIN</button>
+  </nav>
+</header>
+<main>
+  <div class="note">과제용 데모 쇼핑몰입니다. 테스트 계정과 모의 결제만 사용하며 실제 결제·개인정보는 없습니다.</div>
+  <div id="msg"></div>
+  <div id="view"></div>
+  <footer>응답 서버: <span id="node">-</span></footer>
+</main>
+<script>
+var TOKEN = null;
+try { TOKEN = sessionStorage.getItem("yoe_token"); } catch (e) {}
+var COLORS = ["#8d8478","#5b6670","#9c7b62","#6f7d6a","#7a6a86","#4f5b66"];
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+function won(n){ return n.toLocaleString("ko-KR") + "원"; }
+function msg(t, cls){ var m=document.getElementById("msg"); m.className=cls||""; m.textContent=t||""; }
+function setAuth(){ document.getElementById("authbtn").textContent = TOKEN ? "LOGOUT" : "LOGIN"; }
+async function api(method, path, body, extra){
+  var h = {"Content-Type":"application/json"};
+  if (TOKEN) h["Authorization"] = "Bearer " + TOKEN;
+  if (extra) for (var k in extra) h[k] = extra[k];
+  var r = await fetch(path, {method:method, headers:h, body: body ? JSON.stringify(body) : undefined});
+  document.getElementById("node").textContent = r.headers.get("X-Served-By") || "-";
+  var data = await r.json().catch(function(){ return {}; });
+  if (r.status === 401 && path !== "/api/auth/login") { TOKEN=null; setAuth(); }
+  return {status:r.status, data:data};
+}
+function go(v, arg){
+  msg("");
+  if (v === "login" && TOKEN) { TOKEN=null; try{sessionStorage.removeItem("yoe_token");}catch(e){} setAuth(); v="list"; }
+  ({list:viewList, detail:viewDetail, cart:viewCart, orders:viewOrders, login:viewLogin, order:viewOrder})[v](arg);
+}
+async function viewList(){
+  var r = await api("GET","/api/products");
+  document.getElementById("view").innerHTML = '<div class="grid">' + r.data.map(function(p,i){
+    return '<div class="card" onclick="go(\'detail\','+p.id+')"><div class="thumb" style="background:'+COLORS[i%COLORS.length]+'">'+esc(p.name.slice(0,1))+'</div>'+
+      '<div class="name">'+esc(p.name)+'</div><div class="price">'+won(p.price)+'</div><div class="muted">'+esc(p.category)+' · 재고 '+p.stock+'</div></div>';
+  }).join("") + '</div>';
+}
+async function viewDetail(id){
+  var r = await api("GET","/api/products/"+id); var p = r.data;
+  document.getElementById("view").innerHTML = '<div class="panel"><h2>'+esc(p.name)+'</h2><p>'+won(p.price)+' · '+esc(p.description)+'</p>'+
+    '<select id="variant">'+p.variants.map(function(v){ return '<option value="'+v.id+'" '+(v.stock?'':'disabled')+'>'+v.size+' / '+v.color+' (재고 '+v.stock+')</option>'; }).join("")+'</select> '+
+    '<input id="qty" type="number" min="1" max="10" value="1" style="width:70px"> '+
+    '<button class="btn" onclick="addCart()">장바구니 담기</button></div>';
+}
+async function addCart(){
+  if (!TOKEN) { msg("로그인이 필요합니다.","warn"); return go("login"); }
+  var r = await api("PUT","/api/cart",{variant_id:+document.getElementById("variant").value, qty:+document.getElementById("qty").value});
+  if (r.status===200) msg("장바구니에 담았습니다.","ok"); else msg("실패: "+(r.data.detail||r.status),"bad");
+}
+async function viewCart(){
+  if (!TOKEN) return go("login");
+  var r = await api("GET","/api/cart"); var c = r.data;
+  if (!c.items || !c.items.length) { document.getElementById("view").innerHTML='<div class="panel">장바구니가 비었습니다.</div>'; return; }
+  document.getElementById("view").innerHTML = '<div class="panel"><table><tr><th>상품</th><th>옵션</th><th>수량</th><th>금액</th></tr>'+
+    c.items.map(function(i){ return '<tr><td>'+esc(i.name)+'</td><td>'+i.size+' / '+i.color+'</td><td>'+i.qty+'</td><td>'+won(i.subtotal)+'</td></tr>'; }).join("")+
+    '</table><p><b>합계 '+won(c.total)+'</b> · 배송지: 회원 정보의 주소</p><button class="btn" onclick="order()">주문하기</button></div>';
+}
+async function order(){
+  var r = await api("POST","/api/orders",{});
+  if (r.status!==201) return msg("주문 실패: "+(r.data.detail||r.status),"bad");
+  go("order", r.data.order_id);
+}
+function newKey(){ return "web-" + Date.now() + "-" + Math.random().toString(36).slice(2,10); }
+async function viewOrder(id){
+  var r = await api("GET","/api/orders/"+id); var o = r.data;
+  var payBtns = (o.status==="pending"||o.status==="failed") ?
+    '<button class="btn" onclick="pay('+id+',\'tok_test_ok\')">결제 (테스트 카드: 승인)</button> <button class="btn ghost" onclick="pay('+id+',\'tok_test_decline\')">결제 (테스트 카드: 거절)</button>' : '';
+  document.getElementById("view").innerHTML = '<div class="panel"><h3>주문 #'+o.id+' · '+o.status+'</h3>'+
+    '<p>'+won(o.total)+' · 받는 분 '+esc(o.recipient.name)+' / '+esc(o.recipient.phone)+' / '+esc(o.recipient.address)+'</p>'+
+    '<table>'+o.items.map(function(i){ return '<tr><td>'+esc(i.name)+'</td><td>'+i.size+' / '+i.color+'</td><td>'+i.qty+'개</td></tr>'; }).join("")+'</table>'+
+    '<p class="muted">결제 기록: '+(o.payments.map(function(p){return p.status+' '+won(p.amount);}).join(", ")||"없음")+'</p>'+payBtns+'</div>';
+}
+async function pay(id, card){
+  var key = newKey();
+  msg("결제 중…");
+  var r = await api("POST","/api/orders/"+id+"/pay",{card_token:card},{"Idempotency-Key":key});
+  if (r.status===200) msg("결제가 완료되었습니다.","ok");
+  else if (r.status===202) msg("결제 결과를 확인하고 있습니다. 잠시 후 주문 내역에서 확인해 주세요.","warn");
+  else if (r.status===402) msg("카드가 거절되었습니다. 다시 시도해 주세요.","bad");
+  else msg(r.data.detail||"잠시 후 다시 시도해 주세요.","bad");
+  viewOrder(id);
+}
+async function viewOrders(){
+  if (!TOKEN) return go("login");
+  var r = await api("GET","/api/orders");
+  document.getElementById("view").innerHTML = '<div class="panel"><table><tr><th>번호</th><th>상태</th><th>금액</th><th>주문일</th></tr>'+
+    r.data.map(function(o){ return '<tr style="cursor:pointer" onclick="go(\'order\','+o.id+')"><td>#'+o.id+'</td><td>'+o.status+'</td><td>'+won(o.total)+'</td><td>'+String(o.created_at).slice(0,16)+'</td></tr>'; }).join("")+'</table></div>';
+}
+function viewLogin(){
+  document.getElementById("view").innerHTML = '<div class="panel" style="max-width:380px"><h3>로그인</h3>'+
+    '<p class="muted">테스트 계정: user0001@yoe.test ~ user0300@yoe.test / 비밀번호 yoe-test-1234</p>'+
+    '<p><input id="email" placeholder="이메일" style="width:100%" value="user0001@yoe.test"></p><p><input id="pw" type="password" placeholder="비밀번호" style="width:100%"></p>'+
+    '<button class="btn" onclick="doLogin()">로그인</button></div>';
+}
+async function doLogin(){
+  var r = await api("POST","/api/auth/login",{email:document.getElementById("email").value, password:document.getElementById("pw").value});
+  if (r.status===200) { TOKEN=r.data.token; try{sessionStorage.setItem("yoe_token",TOKEN);}catch(e){} setAuth(); msg("로그인했습니다.","ok"); go("list"); }
+  else msg(r.status===429 ? "시도가 너무 많습니다. 5분 뒤 다시 시도하세요." : "이메일 또는 비밀번호가 맞지 않습니다.","bad");
+}
+setAuth(); go("list");
+</script>
+</body>
+</html>

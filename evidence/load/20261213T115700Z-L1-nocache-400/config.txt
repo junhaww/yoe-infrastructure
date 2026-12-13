@@ -1,0 +1,4 @@
+label=L1-nocache-400 profile=ramp args=-e MAX_RPS=400 -e STEPS=5
+base_url=https://<service_ip> app_nodes=app-1 app-2
+{'__name__': 'yoe_app_info', 'cache_enabled': 'false', 'host': '172.29.9.12', 'instance': '172.29.9.12:8443', 'job': 'app', 'node': 'app-2', 'read_from_standby': 'false'}
+{'__name__': 'yoe_app_info', 'cache_enabled': 'false', 'host': '172.29.9.11', 'instance': '172.29.9.11:8443', 'job': 'app', 'node': 'app-1', 'read_from_standby': 'false'}

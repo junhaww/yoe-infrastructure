@@ -1,0 +1,664 @@
+data.cloudstack_service_offering.app: Reading...
+data.cloudstack_service_offering.mon: Reading...
+data.cloudstack_zone.this: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_service_offering.data: Reading...
+data.cloudstack_zone.this: Read complete after 0s [id=00000000-0000-4000-8000-66195b1ee0e7]
+cloudstack_network.main: Refreshing state... [id=00000000-0000-4000-8000-9383d983b7de]
+data.cloudstack_service_offering.app: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.data: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.mon: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=00000000-0000-4000-8000-df1ecc660fa8]
+cloudstack_instance.node["data-2"]: Refreshing state... [id=00000000-0000-4000-8000-2b4cdab078bc]
+cloudstack_instance.node["mon"]: Refreshing state... [id=00000000-0000-4000-8000-8e75bac45c9f]
+cloudstack_instance.node["app-1"]: Refreshing state... [id=00000000-0000-4000-8000-4acf9e12d538]
+cloudstack_instance.node["data-1"]: Refreshing state... [id=00000000-0000-4000-8000-3490a32093e7]
+cloudstack_instance.node["data-3"]: Refreshing state... [id=00000000-0000-4000-8000-c812ec10adc7]
+cloudstack_instance.node["app-2"]: Refreshing state... [id=00000000-0000-4000-8000-7ab84d12fc87]
+cloudstack_ipaddress.service: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_ipaddress.admin: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_egress_firewall.main: Refreshing state... [id=00000000-0000-4000-8000-9383d983b7de]
+cloudstack_loadbalancer_rule.api: Refreshing state... [id=00000000-0000-4000-8000-8abb76f6b9f7]
+cloudstack_firewall.service: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_firewall.admin: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_port_forward.admin: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+terraform_data.provision["data-2"]: Refreshing state... [id=00000000-0000-4000-8000-80044a2dd9e6]
+terraform_data.provision["app-2"]: Refreshing state... [id=00000000-0000-4000-8000-103170cbf844]
+terraform_data.provision["data-3"]: Refreshing state... [id=00000000-0000-4000-8000-dcc7d5638a6d]
+terraform_data.provision["app-1"]: Refreshing state... [id=00000000-0000-4000-8000-00931fe867b7]
+terraform_data.provision["data-1"]: Refreshing state... [id=00000000-0000-4000-8000-6aa5edb5c955]
+terraform_data.provision["mon"]: Refreshing state... [id=00000000-0000-4000-8000-9e3d95daa287]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # cloudstack_egress_firewall.main will be destroyed
+  - resource "cloudstack_egress_firewall" "main" {
+      - id          = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - managed     = false -> null
+      - network_id  = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - parallelism = 2 -> null
+
+      - rule {
+          - cidr_list = [
+              - "172.29.9.0/24",
+            ] -> null
+          - icmp_code = -1 -> null
+          - icmp_type = -1 -> null
+          - ports     = [] -> null
+          - protocol  = "icmp" -> null
+          - uuids     = {
+              - "icmp" = "00000000-0000-4000-8000-cd409a0807c9"
+            } -> null
+        }
+      - rule {
+          - cidr_list = [
+              - "172.29.9.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "1-65535",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "1-65535" = "00000000-0000-4000-8000-2b81c2d3b699"
+            } -> null
+        }
+      - rule {
+          - cidr_list = [
+              - "172.29.9.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "123",
+              - "53",
+            ] -> null
+          - protocol  = "udp" -> null
+          - uuids     = {
+              - "123" = "00000000-0000-4000-8000-568aef0a554e"
+              - "53"  = "00000000-0000-4000-8000-6373a0ebff22"
+            } -> null
+        }
+    }
+
+  # cloudstack_firewall.admin will be destroyed
+  - resource "cloudstack_firewall" "admin" {
+      - id            = "00000000-0000-4000-8000-98ff6cd738f7" -> null
+      - ip_address_id = "00000000-0000-4000-8000-98ff6cd738f7" -> null
+      - managed       = false -> null
+      - parallelism   = 2 -> null
+
+      - rule {
+          - cidr_list = [
+              - "198.51.100.10/32",
+              - "192.0.2.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "2201",
+              - "2202",
+              - "2221",
+              - "2222",
+              - "2223",
+              - "2231",
+              - "3000",
+              - "9090",
+              - "9093",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "2201" = "00000000-0000-4000-8000-8fd995dbe531"
+              - "2202" = "00000000-0000-4000-8000-041746a10c52"
+              - "2221" = "00000000-0000-4000-8000-76677fecbd8c"
+              - "2222" = "00000000-0000-4000-8000-f466648481cd"
+              - "2223" = "00000000-0000-4000-8000-2ba8ffb27b21"
+              - "2231" = "00000000-0000-4000-8000-bcc6a0837c1b"
+              - "3000" = "00000000-0000-4000-8000-d2b058321d80"
+              - "9090" = "00000000-0000-4000-8000-1f71b5010ac3"
+              - "9093" = "00000000-0000-4000-8000-f89433bd641d"
+            } -> null
+        }
+    }
+
+  # cloudstack_firewall.service will be destroyed
+  - resource "cloudstack_firewall" "service" {
+      - id            = "00000000-0000-4000-8000-3546e6cfc01d" -> null
+      - ip_address_id = "00000000-0000-4000-8000-3546e6cfc01d" -> null
+      - managed       = false -> null
+      - parallelism   = 2 -> null
+
+      - rule {
+          - cidr_list = [
+              - "198.51.100.10/32",
+              - "192.0.2.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "443",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "443" = "00000000-0000-4000-8000-9572ec6dca80"
+            } -> null
+        }
+    }
+
+  # cloudstack_instance.node["app-1"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "app-1-32235033" -> null
+      - expunge          = true -> null
+      - id               = "00000000-0000-4000-8000-4acf9e12d538" -> null
+      - ip_address       = "172.29.9.11" -> null
+      - name             = "app-1-32235033" -> null
+      - network_id       = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "00000000-0000-4000-8000-578d0d9551b8" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "node"    = "app-1"
+          - "owner"   = "32235033"
+          - "project" = "yoe"
+          - "role"    = "app"
+        } -> null
+      - template         = "00000000-0000-4000-8000-df1ecc660fa8" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["app-2"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "app-2-32235033" -> null
+      - expunge          = true -> null
+      - id               = "00000000-0000-4000-8000-7ab84d12fc87" -> null
+      - ip_address       = "172.29.9.12" -> null
+      - name             = "app-2-32235033" -> null
+      - network_id       = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "00000000-0000-4000-8000-578d0d9551b8" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "node"    = "app-2"
+          - "owner"   = "32235033"
+          - "project" = "yoe"
+          - "role"    = "app"
+        } -> null
+      - template         = "00000000-0000-4000-8000-df1ecc660fa8" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["data-1"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "data-1-32235033" -> null
+      - expunge          = true -> null
+      - id               = "00000000-0000-4000-8000-3490a32093e7" -> null
+      - ip_address       = "172.29.9.21" -> null
+      - name             = "data-1-32235033" -> null
+      - network_id       = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "00000000-0000-4000-8000-578d0d9551b8" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "node"    = "data-1"
+          - "owner"   = "32235033"
+          - "project" = "yoe"
+          - "role"    = "data"
+        } -> null
+      - template         = "00000000-0000-4000-8000-df1ecc660fa8" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["data-2"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "data-2-32235033" -> null
+      - expunge          = true -> null
+      - id               = "00000000-0000-4000-8000-2b4cdab078bc" -> null
+      - ip_address       = "172.29.9.22" -> null
+      - name             = "data-2-32235033" -> null
+      - network_id       = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "00000000-0000-4000-8000-578d0d9551b8" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "node"    = "data-2"
+          - "owner"   = "32235033"
+          - "project" = "yoe"
+          - "role"    = "data"
+        } -> null
+      - template         = "00000000-0000-4000-8000-df1ecc660fa8" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["data-3"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "data-3-32235033" -> null
+      - expunge          = true -> null
+      - id               = "00000000-0000-4000-8000-c812ec10adc7" -> null
+      - ip_address       = "172.29.9.23" -> null
+      - name             = "data-3-32235033" -> null
+      - network_id       = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "00000000-0000-4000-8000-578d0d9551b8" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "node"    = "data-3"
+          - "owner"   = "32235033"
+          - "project" = "yoe"
+          - "role"    = "data"
+        } -> null
+      - template         = "00000000-0000-4000-8000-df1ecc660fa8" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.node["mon"] will be destroyed
+  - resource "cloudstack_instance" "node" {
+      - display_name     = "mon-32235033" -> null
+      - expunge          = true -> null
+      - id               = "00000000-0000-4000-8000-8e75bac45c9f" -> null
+      - ip_address       = "172.29.9.31" -> null
+      - name             = "mon-32235033" -> null
+      - network_id       = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "00000000-0000-4000-8000-578d0d9551b8" -> null
+      - start_vm         = true -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "node"    = "mon"
+          - "owner"   = "32235033"
+          - "project" = "yoe"
+          - "role"    = "mon"
+        } -> null
+      - template         = "00000000-0000-4000-8000-df1ecc660fa8" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_ipaddress.admin will be destroyed
+  - resource "cloudstack_ipaddress" "admin" {
+      - id            = "00000000-0000-4000-8000-98ff6cd738f7" -> null
+      - ip_address    = "<service_ip>" -> null
+      - is_portable   = false -> null
+      - is_source_nat = false -> null
+      - network_id    = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - tags          = {
+          - "course"  = "infra-final"
+          - "project" = "yoe"
+          - "purpose" = "admin"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # cloudstack_ipaddress.service will be destroyed
+  - resource "cloudstack_ipaddress" "service" {
+      - id            = "00000000-0000-4000-8000-3546e6cfc01d" -> null
+      - ip_address    = "<admin_ip>" -> null
+      - is_portable   = false -> null
+      - is_source_nat = false -> null
+      - network_id    = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - tags          = {
+          - "course"  = "infra-final"
+          - "project" = "yoe"
+          - "purpose" = "service"
+        } -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # cloudstack_loadbalancer_rule.api will be destroyed
+  - resource "cloudstack_loadbalancer_rule" "api" {
+      - algorithm     = "leastconn" -> null
+      - description   = "public 443 -> app 8443 (tls passthrough)" -> null
+      - id            = "00000000-0000-4000-8000-8abb76f6b9f7" -> null
+      - ip_address_id = "00000000-0000-4000-8000-3546e6cfc01d" -> null
+      - member_ids    = [
+          - "00000000-0000-4000-8000-7ab84d12fc87",
+          - "00000000-0000-4000-8000-4acf9e12d538",
+        ] -> null
+      - name          = "yoe-api-32235033" -> null
+      - network_id    = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - private_port  = 8443 -> null
+      - public_port   = 443 -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_network.main will be destroyed
+  - resource "cloudstack_network" "main" {
+      - acl_id           = "none" -> null
+      - cidr             = "172.29.9.0/24" -> null
+      - display_text     = "yoe isolated network" -> null
+      - gateway          = "172.29.9.1" -> null
+      - id               = "00000000-0000-4000-8000-9383d983b7de" -> null
+      - name             = "yoe-net-32235033" -> null
+      - network_domain   = "network.example.invalid" -> null
+      - network_offering = "DefaultIsolatedNetworkOfferingWithSourceNatService" -> null
+      - tags             = {
+          - "course"  = "infra-final"
+          - "project" = "yoe"
+        } -> null
+      - zone             = "LAB" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_port_forward.admin will be destroyed
+  - resource "cloudstack_port_forward" "admin" {
+      - id            = "00000000-0000-4000-8000-98ff6cd738f7" -> null
+      - ip_address_id = "00000000-0000-4000-8000-98ff6cd738f7" -> null
+      - managed       = false -> null
+
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2201 -> null
+          - uuid               = "00000000-0000-4000-8000-58dd15f252e8" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-4acf9e12d538" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2202 -> null
+          - uuid               = "00000000-0000-4000-8000-1a965006a975" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-7ab84d12fc87" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2221 -> null
+          - uuid               = "00000000-0000-4000-8000-4d76df073d55" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-3490a32093e7" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2222 -> null
+          - uuid               = "00000000-0000-4000-8000-57948ab5d217" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-2b4cdab078bc" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2223 -> null
+          - uuid               = "00000000-0000-4000-8000-c21757cd5339" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-c812ec10adc7" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 22 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 2231 -> null
+          - uuid               = "00000000-0000-4000-8000-189392faab9f" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-8e75bac45c9f" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 3000 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 3000 -> null
+          - uuid               = "00000000-0000-4000-8000-41c941478c12" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-8e75bac45c9f" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 9090 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 9090 -> null
+          - uuid               = "00000000-0000-4000-8000-1d286d15eaaa" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-8e75bac45c9f" -> null
+            # (1 unchanged attribute hidden)
+        }
+      - forward {
+          - private_port       = 9093 -> null
+          - protocol           = "tcp" -> null
+          - public_port        = 9093 -> null
+          - uuid               = "00000000-0000-4000-8000-01a511ae89ee" -> null
+          - virtual_machine_id = "00000000-0000-4000-8000-8e75bac45c9f" -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # terraform_data.provision["app-1"] will be destroyed
+  - resource "terraform_data" "provision" {
+      - id               = "00000000-0000-4000-8000-00931fe867b7" -> null
+      - triggers_replace = {
+          - env_hash    = (sensitive value)
+          - files_hash  = "9ef292e14069d7cc2433f9e590c062733c12794e"
+          - instance_id = "00000000-0000-4000-8000-4acf9e12d538"
+        } -> null
+    }
+
+  # terraform_data.provision["app-2"] will be destroyed
+  - resource "terraform_data" "provision" {
+      - id               = "00000000-0000-4000-8000-103170cbf844" -> null
+      - triggers_replace = {
+          - env_hash    = (sensitive value)
+          - files_hash  = "9ef292e14069d7cc2433f9e590c062733c12794e"
+          - instance_id = "00000000-0000-4000-8000-7ab84d12fc87"
+        } -> null
+    }
+
+  # terraform_data.provision["data-1"] will be destroyed
+  - resource "terraform_data" "provision" {
+      - id               = "00000000-0000-4000-8000-6aa5edb5c955" -> null
+      - triggers_replace = {
+          - env_hash    = (sensitive value)
+          - files_hash  = "0a3400da6f5ebd2c759e78dd4881a5bcfa6cabbc"
+          - instance_id = "00000000-0000-4000-8000-3490a32093e7"
+        } -> null
+    }
+
+  # terraform_data.provision["data-2"] will be destroyed
+  - resource "terraform_data" "provision" {
+      - id               = "00000000-0000-4000-8000-80044a2dd9e6" -> null
+      - triggers_replace = {
+          - env_hash    = (sensitive value)
+          - files_hash  = "0a3400da6f5ebd2c759e78dd4881a5bcfa6cabbc"
+          - instance_id = "00000000-0000-4000-8000-2b4cdab078bc"
+        } -> null
+    }
+
+  # terraform_data.provision["data-3"] will be destroyed
+  - resource "terraform_data" "provision" {
+      - id               = "00000000-0000-4000-8000-dcc7d5638a6d" -> null
+      - triggers_replace = {
+          - env_hash    = (sensitive value)
+          - files_hash  = "0a3400da6f5ebd2c759e78dd4881a5bcfa6cabbc"
+          - instance_id = "00000000-0000-4000-8000-c812ec10adc7"
+        } -> null
+    }
+
+  # terraform_data.provision["mon"] will be destroyed
+  - resource "terraform_data" "provision" {
+      - id               = "00000000-0000-4000-8000-9e3d95daa287" -> null
+      - triggers_replace = {
+          - env_hash    = (sensitive value)
+          - files_hash  = "adf2475e4f0fdb4f92003465ae999c55ddc45b36"
+          - instance_id = "00000000-0000-4000-8000-8e75bac45c9f"
+        } -> null
+    }
+
+Plan: 0 to add, 0 to change, 20 to destroy.
+
+Changes to Outputs:
+  - admin_ip       = "<service_ip>" -> null
+  - grafana_url    = "http://<service_ip>:3000" -> null
+  - lab_env        = <<-EOT
+        SERVICE_IP=<admin_ip>
+        ADMIN_IP=<service_ip>
+        PROM_URL=http://<service_ip>:9090
+        APP_NODES="app-1 app-2"
+        DATA_NODES="data-1 data-2 data-3"
+    EOT -> null
+  - nodes          = {
+      - app-1  = {
+          - private_ip = "172.29.9.11"
+          - role       = "app"
+          - ssh        = "ssh -p 2201 ubuntu@<service_ip>"
+        }
+      - app-2  = {
+          - private_ip = "172.29.9.12"
+          - role       = "app"
+          - ssh        = "ssh -p 2202 ubuntu@<service_ip>"
+        }
+      - data-1 = {
+          - private_ip = "172.29.9.21"
+          - role       = "data"
+          - ssh        = "ssh -p 2221 ubuntu@<service_ip>"
+        }
+      - data-2 = {
+          - private_ip = "172.29.9.22"
+          - role       = "data"
+          - ssh        = "ssh -p 2222 ubuntu@<service_ip>"
+        }
+      - data-3 = {
+          - private_ip = "172.29.9.23"
+          - role       = "data"
+          - ssh        = "ssh -p 2223 ubuntu@<service_ip>"
+        }
+      - mon    = {
+          - private_ip = "172.29.9.31"
+          - role       = "mon"
+          - ssh        = "ssh -p 2231 ubuntu@<service_ip>"
+        }
+    } -> null
+  - prometheus_url = "http://<service_ip>:9090" -> null
+  - service_ip     = "<admin_ip>" -> null
+  - service_url    = "https://<admin_ip>" -> null
+  - ssh_config     = <<-EOT
+        Host app-1
+          HostName <service_ip>
+          Port 2201
+          User ubuntu
+          IdentityFile ~/.ssh/yoe_ed25519
+          StrictHostKeyChecking accept-new
+          ConnectTimeout 5
+        
+        Host app-2
+          HostName <service_ip>
+          Port 2202
+          User ubuntu
+          IdentityFile ~/.ssh/yoe_ed25519
+          StrictHostKeyChecking accept-new
+          ConnectTimeout 5
+        
+        Host data-1
+          HostName <service_ip>
+          Port 2221
+          User ubuntu
+          IdentityFile ~/.ssh/yoe_ed25519
+          StrictHostKeyChecking accept-new
+          ConnectTimeout 5
+        
+        Host data-2
+          HostName <service_ip>
+          Port 2222
+          User ubuntu
+          IdentityFile ~/.ssh/yoe_ed25519
+          StrictHostKeyChecking accept-new
+          ConnectTimeout 5
+        
+        Host data-3
+          HostName <service_ip>
+          Port 2223
+          User ubuntu
+          IdentityFile ~/.ssh/yoe_ed25519
+          StrictHostKeyChecking accept-new
+          ConnectTimeout 5
+        
+        Host mon
+          HostName <service_ip>
+          Port 2231
+          User ubuntu
+          IdentityFile ~/.ssh/yoe_ed25519
+          StrictHostKeyChecking accept-new
+          ConnectTimeout 5
+    EOT -> null
+terraform_data.provision["app-2"]: Destroying... [id=00000000-0000-4000-8000-103170cbf844]
+terraform_data.provision["app-1"]: Destroying... [id=00000000-0000-4000-8000-00931fe867b7]
+terraform_data.provision["app-1"]: Destruction complete after 0s
+terraform_data.provision["data-1"]: Destroying... [id=00000000-0000-4000-8000-6aa5edb5c955]
+terraform_data.provision["data-2"]: Destroying... [id=00000000-0000-4000-8000-80044a2dd9e6]
+terraform_data.provision["app-2"]: Destruction complete after 0s
+terraform_data.provision["data-3"]: Destroying... [id=00000000-0000-4000-8000-dcc7d5638a6d]
+terraform_data.provision["data-1"]: Destruction complete after 0s
+terraform_data.provision["data-2"]: Destruction complete after 0s
+terraform_data.provision["mon"]: Destroying... [id=00000000-0000-4000-8000-9e3d95daa287]
+cloudstack_loadbalancer_rule.api: Destroying... [id=00000000-0000-4000-8000-8abb76f6b9f7]
+cloudstack_firewall.service: Destroying... [id=00000000-0000-4000-8000-3546e6cfc01d]
+terraform_data.provision["data-3"]: Destruction complete after 0s
+terraform_data.provision["mon"]: Destruction complete after 0s
+cloudstack_firewall.admin: Destroying... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_egress_firewall.main: Destroying... [id=00000000-0000-4000-8000-9383d983b7de]
+cloudstack_port_forward.admin: Destroying... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_firewall.service: Still destroying... [id=00000000-0000-4000-8000-3546e6cfc01d, 00m10s elapsed]
+cloudstack_loadbalancer_rule.api: Still destroying... [id=00000000-0000-4000-8000-8abb76f6b9f7, 00m10s elapsed]
+cloudstack_egress_firewall.main: Still destroying... [id=00000000-0000-4000-8000-9383d983b7de, 00m10s elapsed]
+cloudstack_firewall.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m10s elapsed]
+cloudstack_port_forward.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m10s elapsed]
+cloudstack_firewall.service: Destruction complete after 10s
+cloudstack_loadbalancer_rule.api: Still destroying... [id=00000000-0000-4000-8000-8abb76f6b9f7, 00m20s elapsed]
+cloudstack_egress_firewall.main: Still destroying... [id=00000000-0000-4000-8000-9383d983b7de, 00m20s elapsed]
+cloudstack_port_forward.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m20s elapsed]
+cloudstack_firewall.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m20s elapsed]
+cloudstack_loadbalancer_rule.api: Destruction complete after 21s
+cloudstack_ipaddress.service: Destroying... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_ipaddress.service: Destruction complete after 1s
+cloudstack_egress_firewall.main: Destruction complete after 29s
+cloudstack_port_forward.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m30s elapsed]
+cloudstack_firewall.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m30s elapsed]
+cloudstack_port_forward.admin: Destruction complete after 32s
+cloudstack_firewall.admin: Still destroying... [id=00000000-0000-4000-8000-98ff6cd738f7, 00m40s elapsed]
+cloudstack_firewall.admin: Destruction complete after 40s
+cloudstack_ipaddress.admin: Destroying... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_ipaddress.admin: Destruction complete after 1s
+cloudstack_instance.node["app-2"]: Destroying... [id=00000000-0000-4000-8000-7ab84d12fc87]
+cloudstack_instance.node["app-1"]: Destroying... [id=00000000-0000-4000-8000-4acf9e12d538]
+cloudstack_instance.node["mon"]: Destroying... [id=00000000-0000-4000-8000-8e75bac45c9f]
+cloudstack_instance.node["data-2"]: Destroying... [id=00000000-0000-4000-8000-2b4cdab078bc]
+cloudstack_instance.node["data-3"]: Destroying... [id=00000000-0000-4000-8000-c812ec10adc7]
+cloudstack_instance.node["data-1"]: Destroying... [id=00000000-0000-4000-8000-3490a32093e7]
+cloudstack_instance.node["app-1"]: Still destroying... [id=00000000-0000-4000-8000-4acf9e12d538, 00m10s elapsed]
+cloudstack_instance.node["app-2"]: Still destroying... [id=00000000-0000-4000-8000-7ab84d12fc87, 00m10s elapsed]
+cloudstack_instance.node["mon"]: Still destroying... [id=00000000-0000-4000-8000-8e75bac45c9f, 00m10s elapsed]
+cloudstack_instance.node["data-3"]: Still destroying... [id=00000000-0000-4000-8000-c812ec10adc7, 00m10s elapsed]
+cloudstack_instance.node["data-2"]: Still destroying... [id=00000000-0000-4000-8000-2b4cdab078bc, 00m10s elapsed]
+cloudstack_instance.node["data-1"]: Still destroying... [id=00000000-0000-4000-8000-3490a32093e7, 00m10s elapsed]
+cloudstack_instance.node["data-2"]: Destruction complete after 10s
+cloudstack_instance.node["app-1"]: Destruction complete after 10s
+cloudstack_instance.node["data-1"]: Destruction complete after 15s
+cloudstack_instance.node["data-3"]: Destruction complete after 16s
+cloudstack_instance.node["app-2"]: Destruction complete after 16s
+cloudstack_instance.node["mon"]: Still destroying... [id=00000000-0000-4000-8000-8e75bac45c9f, 00m20s elapsed]
+cloudstack_instance.node["mon"]: Destruction complete after 22s
+cloudstack_network.main: Destroying... [id=00000000-0000-4000-8000-9383d983b7de]
+cloudstack_network.main: Destruction complete after 6s
+
+Destroy complete! Resources: 20 destroyed.

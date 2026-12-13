@@ -1,0 +1,20 @@
+route:
+  receiver: logger
+  group_by: [alertname, host, instance]
+  group_wait: 0s
+  group_interval: 10s
+  repeat_interval: 1h
+
+receivers:
+  # 외부 메신저 대신 내부 기록기로 보낸다 (과제 환경에 외부 연동 계정을 두지 않기 위함).
+  # 운영에서는 여기에 Slack/메일 receiver 를 추가한다.
+  - name: logger
+    webhook_configs:
+      - url: http://127.0.0.1:9095/alert
+        send_resolved: true
+
+inhibit_rules:
+  # 노드가 죽었으면 그 노드의 개별 경보는 묶어서 억제한다 (경보 폭주 방지)
+  - source_matchers: [alertname="NodeDown"]
+    target_matchers: [alertname=~"AppInstanceDown|CacheDown"]
+    equal: [host]

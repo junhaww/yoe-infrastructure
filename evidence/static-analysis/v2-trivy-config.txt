@@ -1,0 +1,9 @@
+$ trivy config . --skip-dirs ops   # aquasec/trivy:0.56.2
+
+대상                            유형              통과    실패
+app/Dockerfile                  dockerfile      27     0
+deploy/mon/ops/Dockerfile       dockerfile      27     0
+terraform                       terraform       39     0
+
+합계: 실패 0건 (CRITICAL/HIGH/MEDIUM/LOW 모두 0)
+참고: CloudStack 전용 규칙은 없음 → terraform 은 일반 검사만, 자원 정책은 Conftest(R1~R7)로 보완

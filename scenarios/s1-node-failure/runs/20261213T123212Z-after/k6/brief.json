@@ -1,0 +1,16 @@
+{
+  "profile": "steady",
+  "base_url": "https://<service_ip>",
+  "requests": 9946,
+  "rps": 40.54201025682662,
+  "error_rate": 0.012869495274482204,
+  "p95_ms": 82.03012075000001,
+  "read_p95_ms": 34.33956589999941,
+  "pay_p95_ms": 63.43012179999996,
+  "pay_paid": 2717,
+  "pay_checking": null,
+  "pay_unavailable_503": null,
+  "pay_retries": null,
+  "order_create_fail": 108,
+  "dropped_iterations": 32
+}

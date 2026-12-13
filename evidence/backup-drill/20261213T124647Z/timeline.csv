@@ -1,0 +1,8 @@
+ts_utc,actor,event,detail
+2026-12-13T12:46:47.735Z,system,start,"primary=data-1"
+2026-12-13T12:46:48.709Z,system,B1_markers_before,"3 rows"
+2026-12-13T12:47:01.508Z,system,B2_backup_done,"yoe-20261213T124651Z.dump.enc backup_utc=2026-12-13T12:46:51.436Z encrypted=true"
+2026-12-13T12:47:02.340Z,system,B3_markers_after,"2 rows (will be lost)"
+2026-12-13T12:47:09.581Z,human,B4_T0_incident,"DROP TABLE drill_markers (operator error)"
+2026-12-13T12:47:10.050Z,human,B5_restore_start,"source=offsite copy on PC, partial restore of drill_markers -> data-1"
+2026-12-13T12:47:16.427Z,human,B5_T1_service_verified,"restored markers,payments=12,48946 products_http=200"

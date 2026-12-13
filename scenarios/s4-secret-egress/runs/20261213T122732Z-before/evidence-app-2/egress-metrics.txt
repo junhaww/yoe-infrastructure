@@ -1,0 +1,10 @@
+# HELP yoe_egress_unexpected_connections Outbound TCP connections to non-allowlisted destinations
+# TYPE yoe_egress_unexpected_connections gauge
+yoe_egress_unexpected_connections{dst="none"} 0
+yoe_egress_unexpected_connections{dst="172.29.9.31:4444"} 1
+# HELP yoe_egress_ufw_blocked_total Outbound attempts blocked by host firewall
+# TYPE yoe_egress_ufw_blocked_total counter
+yoe_egress_ufw_blocked_total 0
+# HELP yoe_egress_watch_last_run_timestamp_seconds Last run
+# TYPE yoe_egress_watch_last_run_timestamp_seconds gauge
+yoe_egress_watch_last_run_timestamp_seconds 1797164877

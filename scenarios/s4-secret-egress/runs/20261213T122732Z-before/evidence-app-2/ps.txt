@@ -1,0 +1,25 @@
+   3215       1 prometh+ Sun Dec 13 11:46:13 2026 /usr/bin/prometheus-node-exporter
+   7079       1 root     Sun Dec 13 11:46:17 2026 /usr/bin/containerd
+   7692       1 _chrony  Sun Dec 13 11:46:22 2026 /usr/sbin/chronyd -F 1
+   7693    7692 _chrony  Sun Dec 13 11:46:22 2026 /usr/sbin/chronyd -F 1
+   8573       2 root     Sun Dec 13 11:46:49 2026 [kworker/u2:5-events_power_efficient]
+  18857       2 root     Sun Dec 13 12:00:02 2026 [kworker/0:2-events]
+  25922       1 root     Sun Dec 13 12:04:21 2026 /usr/lib/systemd/systemd-journald
+  26001       1 root     Sun Dec 13 12:04:24 2026 /usr/bin/dockerd -H fd:// --containerd=/run/containerd/containerd.sock
+  26483       2 root     Sun Dec 13 12:04:27 2026 [psimon]
+  26497       1 root     Sun Dec 13 12:04:27 2026 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups
+  26509       1 syslog   Sun Dec 13 12:04:28 2026 /usr/sbin/rsyslogd -n -iNONE
+  27175       1 root     Sun Dec 13 12:04:32 2026 /usr/bin/containerd-shim-runc-v2 -namespace moby -id 6f3457b89cba2c5cdd1f1222855cb7300d46e4ab5bf986629b52ea944a7c250e -address /run/containerd/containerd.sock
+  27198   27175 10001    Sun Dec 13 12:04:32 2026 /usr/local/bin/python3.12 /usr/local/bin/uvicorn main:app --host 0.0.0.0 --port 8443 --workers 1 --no-access-log --timeout-keep-alive 5 --ssl-certfile /tls/server.crt --ssl-keyfile /tls/server.key
+  34331       2 root     Sun Dec 13 12:11:55 2026 [kworker/0:0-events]
+  39701       2 root     Sun Dec 13 12:16:45 2026 [kworker/u2:1-events_unbound]
+  41392       2 root     Sun Dec 13 12:25:52 2026 [kworker/0:1-cgroup_destroy]
+  41531       2 root     Sun Dec 13 12:26:58 2026 [kworker/0:3-events]
+  42008       1 root     Sun Dec 13 12:27:48 2026 /usr/bin/python3 /opt/yoe-sim/beacon.py 172.29.9.31 4444 /opt/yoe-sim/leaked.env
+  42113       1 ubuntu   Sun Dec 13 12:28:04 2026 /usr/lib/systemd/systemd --user
+  42114   42113 ubuntu   Sun Dec 13 12:28:04 2026 (sd-pam)
+  42182   26497 root     Sun Dec 13 12:28:04 2026 sshd: ubuntu [priv]
+  42229   42182 ubuntu   Sun Dec 13 12:28:05 2026 sshd: ubuntu@notty
+  42230   42229 ubuntu   Sun Dec 13 12:28:05 2026 bash -c ps -eo pid,ppid,user,lstart,cmd --sort=start_time | tail -n 25
+  42231   42230 ubuntu   Sun Dec 13 12:28:05 2026 ps -eo pid,ppid,user,lstart,cmd --sort=start_time
+  42232   42230 ubuntu   Sun Dec 13 12:28:05 2026 tail -n 25

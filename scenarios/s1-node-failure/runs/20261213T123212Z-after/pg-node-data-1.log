@@ -1,0 +1,2 @@
+[pg-node] 2026-12-13T12:29:49Z node=data-1 initial_role=primary peers=172.29.9.22,172.29.9.23 primary_found='172.29.9.22'
+[pg-node] 2026-12-13T12:29:49Z already a standby of 172.29.9.22

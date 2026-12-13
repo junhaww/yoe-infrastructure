@@ -1,0 +1,42 @@
+[
+ {
+  "Description": "YoE payment (PG) key",
+  "StartLine": 2,
+  "EndLine": 2,
+  "StartColumn": 17,
+  "EndColumn": 59,
+  "Match": "REDACTED",
+  "Secret": "REDACTED",
+  "File": "payment.env",
+  "SymlinkFile": "",
+  "Commit": "3ecd0202fb38ec6f271bff41596ac47ad5563c39",
+  "Entropy": 4.63849,
+  "Author": "sim",
+  "Email": "sim@example.invalid",
+  "Date": "2026-12-13T12:27:33Z",
+  "Message": "add payment config (simulated mistake)",
+  "Tags": [],
+  "RuleID": "yoe-payment-key",
+  "Fingerprint": "3ecd0202fb38ec6f271bff41596ac47ad5563c39:payment.env:yoe-payment-key:2"
+ },
+ {
+  "Description": "Password-like value in env/tfvars files",
+  "StartLine": 2,
+  "EndLine": 2,
+  "StartColumn": 9,
+  "EndColumn": 59,
+  "Match": "API_KEY=REDACTED",
+  "Secret": "REDACTED",
+  "File": "payment.env",
+  "SymlinkFile": "",
+  "Commit": "3ecd0202fb38ec6f271bff41596ac47ad5563c39",
+  "Entropy": 4.63849,
+  "Author": "sim",
+  "Email": "sim@example.invalid",
+  "Date": "2026-12-13T12:27:33Z",
+  "Message": "add payment config (simulated mistake)",
+  "Tags": [],
+  "RuleID": "yoe-env-password",
+  "Fingerprint": "3ecd0202fb38ec6f271bff41596ac47ad5563c39:payment.env:yoe-env-password:2"
+ }
+]

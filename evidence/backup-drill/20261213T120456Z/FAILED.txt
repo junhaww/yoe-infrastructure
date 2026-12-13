@@ -1,0 +1,1 @@
+FAILED: 복원은 성공(drill_markers 3행)했으나 서비스 확인 curl 이 Git Bash 에서 exit 23 을 내 set -e 로 중단. 스크립트 수정 후 재실행.

@@ -1,0 +1,2 @@
+[90m7:21AM[0m [32mINF[0m scan completed in 99.1ms
+[90m7:21AM[0m [32mINF[0m no leaks found

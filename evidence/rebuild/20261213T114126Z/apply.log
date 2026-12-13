@@ -1,0 +1,1133 @@
+data.cloudstack_service_offering.mon: Reading...
+data.cloudstack_service_offering.data: Reading...
+data.cloudstack_service_offering.app: Reading...
+data.cloudstack_zone.this: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_zone.this: Read complete after 0s [id=00000000-0000-4000-8000-66195b1ee0e7]
+data.cloudstack_service_offering.data: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.mon: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.app: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=00000000-0000-4000-8000-df1ecc660fa8]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # cloudstack_egress_firewall.main will be created
+  + resource "cloudstack_egress_firewall" "main" {
+      + id          = (known after apply)
+      + managed     = false
+      + network_id  = (known after apply)
+      + parallelism = 2
+
+      + rule {
+          + cidr_list = [
+              + "172.29.9.0/24",
+            ]
+          + icmp_code = -1
+          + icmp_type = -1
+          + ports     = []
+          + protocol  = "icmp"
+          + uuids     = (known after apply)
+        }
+      + rule {
+          + cidr_list = [
+              + "172.29.9.0/24",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "1-65535",
+            ]
+          + protocol  = "tcp"
+          + uuids     = (known after apply)
+        }
+      + rule {
+          + cidr_list = [
+              + "172.29.9.0/24",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "123",
+              + "53",
+            ]
+          + protocol  = "udp"
+          + uuids     = (known after apply)
+        }
+    }
+
+  # cloudstack_firewall.admin will be created
+  + resource "cloudstack_firewall" "admin" {
+      + id            = (known after apply)
+      + ip_address_id = (known after apply)
+      + managed       = false
+      + parallelism   = 2
+
+      + rule {
+          + cidr_list = [
+              + "198.51.100.10/32",
+              + "192.0.2.0/24",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "2201",
+              + "2202",
+              + "2221",
+              + "2222",
+              + "2223",
+              + "2231",
+              + "3000",
+              + "9090",
+              + "9093",
+            ]
+          + protocol  = "tcp"
+          + uuids     = (known after apply)
+        }
+    }
+
+  # cloudstack_firewall.service will be created
+  + resource "cloudstack_firewall" "service" {
+      + id            = (known after apply)
+      + ip_address_id = (known after apply)
+      + managed       = false
+      + parallelism   = 2
+
+      + rule {
+          + cidr_list = [
+              + "198.51.100.10/32",
+              + "192.0.2.0/24",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "443",
+            ]
+          + protocol  = "tcp"
+          + uuids     = (known after apply)
+        }
+    }
+
+  # cloudstack_instance.node["app-1"] will be created
+  + resource "cloudstack_instance" "node" {
+      + display_name     = "app-1-32235033"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "172.29.9.11"
+      + name             = "app-1-32235033"
+      + network_id       = (known after apply)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "00000000-0000-4000-8000-578d0d9551b8"
+      + start_vm         = true
+      + tags             = {
+          + "course"  = "infra-final"
+          + "node"    = "app-1"
+          + "owner"   = "32235033"
+          + "project" = "yoe"
+          + "role"    = "app"
+        }
+      + template         = "00000000-0000-4000-8000-df1ecc660fa8"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "LAB"
+    }
+
+  # cloudstack_instance.node["app-2"] will be created
+  + resource "cloudstack_instance" "node" {
+      + display_name     = "app-2-32235033"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "172.29.9.12"
+      + name             = "app-2-32235033"
+      + network_id       = (known after apply)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "00000000-0000-4000-8000-578d0d9551b8"
+      + start_vm         = true
+      + tags             = {
+          + "course"  = "infra-final"
+          + "node"    = "app-2"
+          + "owner"   = "32235033"
+          + "project" = "yoe"
+          + "role"    = "app"
+        }
+      + template         = "00000000-0000-4000-8000-df1ecc660fa8"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "LAB"
+    }
+
+  # cloudstack_instance.node["data-1"] will be created
+  + resource "cloudstack_instance" "node" {
+      + display_name     = "data-1-32235033"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "172.29.9.21"
+      + name             = "data-1-32235033"
+      + network_id       = (known after apply)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "00000000-0000-4000-8000-578d0d9551b8"
+      + start_vm         = true
+      + tags             = {
+          + "course"  = "infra-final"
+          + "node"    = "data-1"
+          + "owner"   = "32235033"
+          + "project" = "yoe"
+          + "role"    = "data"
+        }
+      + template         = "00000000-0000-4000-8000-df1ecc660fa8"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "LAB"
+    }
+
+  # cloudstack_instance.node["data-2"] will be created
+  + resource "cloudstack_instance" "node" {
+      + display_name     = "data-2-32235033"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "172.29.9.22"
+      + name             = "data-2-32235033"
+      + network_id       = (known after apply)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "00000000-0000-4000-8000-578d0d9551b8"
+      + start_vm         = true
+      + tags             = {
+          + "course"  = "infra-final"
+          + "node"    = "data-2"
+          + "owner"   = "32235033"
+          + "project" = "yoe"
+          + "role"    = "data"
+        }
+      + template         = "00000000-0000-4000-8000-df1ecc660fa8"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "LAB"
+    }
+
+  # cloudstack_instance.node["data-3"] will be created
+  + resource "cloudstack_instance" "node" {
+      + display_name     = "data-3-32235033"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "172.29.9.23"
+      + name             = "data-3-32235033"
+      + network_id       = (known after apply)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "00000000-0000-4000-8000-578d0d9551b8"
+      + start_vm         = true
+      + tags             = {
+          + "course"  = "infra-final"
+          + "node"    = "data-3"
+          + "owner"   = "32235033"
+          + "project" = "yoe"
+          + "role"    = "data"
+        }
+      + template         = "00000000-0000-4000-8000-df1ecc660fa8"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "LAB"
+    }
+
+  # cloudstack_instance.node["mon"] will be created
+  + resource "cloudstack_instance" "node" {
+      + display_name     = "mon-32235033"
+      + expunge          = true
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = "172.29.9.31"
+      + name             = "mon-32235033"
+      + network_id       = (known after apply)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "00000000-0000-4000-8000-578d0d9551b8"
+      + start_vm         = true
+      + tags             = {
+          + "course"  = "infra-final"
+          + "node"    = "mon"
+          + "owner"   = "32235033"
+          + "project" = "yoe"
+          + "role"    = "mon"
+        }
+      + template         = "00000000-0000-4000-8000-df1ecc660fa8"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "LAB"
+    }
+
+  # cloudstack_ipaddress.admin will be created
+  + resource "cloudstack_ipaddress" "admin" {
+      + id            = (known after apply)
+      + ip_address    = (known after apply)
+      + is_portable   = false
+      + is_source_nat = (known after apply)
+      + network_id    = (known after apply)
+      + project       = (known after apply)
+      + tags          = {
+          + "course"  = "infra-final"
+          + "project" = "yoe"
+          + "purpose" = "admin"
+        }
+    }
+
+  # cloudstack_ipaddress.service will be created
+  + resource "cloudstack_ipaddress" "service" {
+      + id            = (known after apply)
+      + ip_address    = (known after apply)
+      + is_portable   = false
+      + is_source_nat = (known after apply)
+      + network_id    = (known after apply)
+      + project       = (known after apply)
+      + tags          = {
+          + "course"  = "infra-final"
+          + "project" = "yoe"
+          + "purpose" = "service"
+        }
+    }
+
+  # cloudstack_loadbalancer_rule.api will be created
+  + resource "cloudstack_loadbalancer_rule" "api" {
+      + algorithm     = "leastconn"
+      + description   = "public 443 -> app 8443 (tls passthrough)"
+      + id            = (known after apply)
+      + ip_address_id = (known after apply)
+      + member_ids    = (known after apply)
+      + name          = "yoe-api-32235033"
+      + network_id    = (known after apply)
+      + private_port  = 8443
+      + project       = (known after apply)
+      + protocol      = (known after apply)
+      + public_port   = 443
+    }
+
+  # cloudstack_network.main will be created
+  + resource "cloudstack_network" "main" {
+      + acl_id                = "none"
+      + cidr                  = "172.29.9.0/24"
+      + display_text          = "yoe isolated network"
+      + endip                 = (known after apply)
+      + gateway               = "172.29.9.1"
+      + id                    = (known after apply)
+      + name                  = "yoe-net-32235033"
+      + network_domain        = (known after apply)
+      + network_offering      = "DefaultIsolatedNetworkOfferingWithSourceNatService"
+      + project               = (known after apply)
+      + source_nat_ip_address = (known after apply)
+      + source_nat_ip_id      = (known after apply)
+      + startip               = (known after apply)
+      + tags                  = {
+          + "course"  = "infra-final"
+          + "project" = "yoe"
+        }
+      + zone                  = "LAB"
+    }
+
+  # cloudstack_port_forward.admin will be created
+  + resource "cloudstack_port_forward" "admin" {
+      + id            = (known after apply)
+      + ip_address_id = (known after apply)
+      + managed       = false
+
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2201
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2202
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2221
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2222
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2223
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 22
+          + protocol           = "tcp"
+          + public_port        = 2231
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 3000
+          + protocol           = "tcp"
+          + public_port        = 3000
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 9090
+          + protocol           = "tcp"
+          + public_port        = 9090
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+      + forward {
+          + private_port       = 9093
+          + protocol           = "tcp"
+          + public_port        = 9093
+          + uuid               = (known after apply)
+          + virtual_machine_id = (known after apply)
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # terraform_data.provision["app-1"] will be created
+  + resource "terraform_data" "provision" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + env_hash    = (sensitive value)
+          + files_hash  = "9ef292e14069d7cc2433f9e590c062733c12794e"
+          + instance_id = (known after apply)
+        }
+    }
+
+  # terraform_data.provision["app-2"] will be created
+  + resource "terraform_data" "provision" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + env_hash    = (sensitive value)
+          + files_hash  = "9ef292e14069d7cc2433f9e590c062733c12794e"
+          + instance_id = (known after apply)
+        }
+    }
+
+  # terraform_data.provision["data-1"] will be created
+  + resource "terraform_data" "provision" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + env_hash    = (sensitive value)
+          + files_hash  = "0a3400da6f5ebd2c759e78dd4881a5bcfa6cabbc"
+          + instance_id = (known after apply)
+        }
+    }
+
+  # terraform_data.provision["data-2"] will be created
+  + resource "terraform_data" "provision" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + env_hash    = (sensitive value)
+          + files_hash  = "0a3400da6f5ebd2c759e78dd4881a5bcfa6cabbc"
+          + instance_id = (known after apply)
+        }
+    }
+
+  # terraform_data.provision["data-3"] will be created
+  + resource "terraform_data" "provision" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + env_hash    = (sensitive value)
+          + files_hash  = "0a3400da6f5ebd2c759e78dd4881a5bcfa6cabbc"
+          + instance_id = (known after apply)
+        }
+    }
+
+  # terraform_data.provision["mon"] will be created
+  + resource "terraform_data" "provision" {
+      + id               = (known after apply)
+      + triggers_replace = {
+          + env_hash    = (sensitive value)
+          + files_hash  = "adf2475e4f0fdb4f92003465ae999c55ddc45b36"
+          + instance_id = (known after apply)
+        }
+    }
+
+Plan: 20 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + admin_ip       = (known after apply)
+  + grafana_url    = (known after apply)
+  + lab_env        = (known after apply)
+  + nodes          = {
+      + app-1  = {
+          + private_ip = "172.29.9.11"
+          + role       = "app"
+          + ssh        = (known after apply)
+        }
+      + app-2  = {
+          + private_ip = "172.29.9.12"
+          + role       = "app"
+          + ssh        = (known after apply)
+        }
+      + data-1 = {
+          + private_ip = "172.29.9.21"
+          + role       = "data"
+          + ssh        = (known after apply)
+        }
+      + data-2 = {
+          + private_ip = "172.29.9.22"
+          + role       = "data"
+          + ssh        = (known after apply)
+        }
+      + data-3 = {
+          + private_ip = "172.29.9.23"
+          + role       = "data"
+          + ssh        = (known after apply)
+        }
+      + mon    = {
+          + private_ip = "172.29.9.31"
+          + role       = "mon"
+          + ssh        = (known after apply)
+        }
+    }
+  + prometheus_url = (known after apply)
+  + service_ip     = (known after apply)
+  + service_url    = (known after apply)
+  + ssh_config     = (known after apply)
+cloudstack_network.main: Creating...
+cloudstack_network.main: Creation complete after 1s [id=00000000-0000-4000-8000-e497197ba1f6]
+cloudstack_instance.node["data-2"]: Creating...
+cloudstack_instance.node["app-1"]: Creating...
+cloudstack_instance.node["data-3"]: Creating...
+cloudstack_instance.node["data-1"]: Creating...
+cloudstack_instance.node["mon"]: Creating...
+cloudstack_instance.node["app-2"]: Creating...
+cloudstack_instance.node["data-2"]: Still creating... [00m10s elapsed]
+cloudstack_instance.node["data-1"]: Still creating... [00m10s elapsed]
+cloudstack_instance.node["app-1"]: Still creating... [00m10s elapsed]
+cloudstack_instance.node["data-3"]: Still creating... [00m10s elapsed]
+cloudstack_instance.node["mon"]: Still creating... [00m10s elapsed]
+cloudstack_instance.node["app-2"]: Still creating... [00m10s elapsed]
+cloudstack_instance.node["data-1"]: Still creating... [00m20s elapsed]
+cloudstack_instance.node["data-2"]: Still creating... [00m20s elapsed]
+cloudstack_instance.node["data-3"]: Still creating... [00m20s elapsed]
+cloudstack_instance.node["app-1"]: Still creating... [00m20s elapsed]
+cloudstack_instance.node["mon"]: Still creating... [00m20s elapsed]
+cloudstack_instance.node["app-2"]: Still creating... [00m20s elapsed]
+cloudstack_instance.node["app-1"]: Still creating... [00m30s elapsed]
+cloudstack_instance.node["data-1"]: Still creating... [00m30s elapsed]
+cloudstack_instance.node["data-3"]: Still creating... [00m30s elapsed]
+cloudstack_instance.node["data-2"]: Still creating... [00m30s elapsed]
+cloudstack_instance.node["mon"]: Still creating... [00m30s elapsed]
+cloudstack_instance.node["app-2"]: Still creating... [00m30s elapsed]
+cloudstack_instance.node["data-1"]: Still creating... [00m40s elapsed]
+cloudstack_instance.node["app-1"]: Still creating... [00m40s elapsed]
+cloudstack_instance.node["data-3"]: Still creating... [00m40s elapsed]
+cloudstack_instance.node["data-2"]: Still creating... [00m40s elapsed]
+cloudstack_instance.node["mon"]: Still creating... [00m40s elapsed]
+cloudstack_instance.node["app-2"]: Still creating... [00m40s elapsed]
+cloudstack_instance.node["data-1"]: Still creating... [00m50s elapsed]
+cloudstack_instance.node["app-1"]: Still creating... [00m50s elapsed]
+cloudstack_instance.node["mon"]: Still creating... [00m50s elapsed]
+cloudstack_instance.node["data-2"]: Still creating... [00m50s elapsed]
+cloudstack_instance.node["data-3"]: Still creating... [00m50s elapsed]
+cloudstack_instance.node["app-2"]: Still creating... [00m50s elapsed]
+cloudstack_instance.node["data-2"]: Creation complete after 56s [id=00000000-0000-4000-8000-bc5f9251334e]
+cloudstack_instance.node["app-1"]: Creation complete after 56s [id=00000000-0000-4000-8000-6b1692a6b4e2]
+cloudstack_instance.node["data-1"]: Still creating... [01m00s elapsed]
+cloudstack_instance.node["mon"]: Still creating... [01m00s elapsed]
+cloudstack_instance.node["data-3"]: Still creating... [01m00s elapsed]
+cloudstack_instance.node["app-2"]: Still creating... [01m00s elapsed]
+cloudstack_instance.node["data-3"]: Creation complete after 1m8s [id=00000000-0000-4000-8000-4c87cd5ff784]
+cloudstack_instance.node["data-1"]: Creation complete after 1m8s [id=00000000-0000-4000-8000-9911c42b9198]
+cloudstack_instance.node["mon"]: Creation complete after 1m8s [id=00000000-0000-4000-8000-db0ff6e64520]
+cloudstack_instance.node["app-2"]: Creation complete after 1m8s [id=00000000-0000-4000-8000-55f9be359a81]
+cloudstack_ipaddress.admin: Creating...
+cloudstack_ipaddress.service: Creating...
+cloudstack_egress_firewall.main: Creating...
+cloudstack_ipaddress.admin: Creation complete after 2s [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_firewall.admin: Creating...
+cloudstack_port_forward.admin: Creating...
+cloudstack_ipaddress.service: Creation complete after 5s [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_loadbalancer_rule.api: Creating...
+cloudstack_firewall.service: Creating...
+cloudstack_egress_firewall.main: Still creating... [00m10s elapsed]
+cloudstack_firewall.admin: Still creating... [00m10s elapsed]
+cloudstack_port_forward.admin: Still creating... [00m10s elapsed]
+cloudstack_firewall.service: Still creating... [00m10s elapsed]
+cloudstack_loadbalancer_rule.api: Still creating... [00m10s elapsed]
+cloudstack_egress_firewall.main: Still creating... [00m20s elapsed]
+cloudstack_egress_firewall.main: Creation complete after 20s [id=00000000-0000-4000-8000-e497197ba1f6]
+cloudstack_firewall.admin: Still creating... [00m20s elapsed]
+cloudstack_port_forward.admin: Still creating... [00m20s elapsed]
+cloudstack_loadbalancer_rule.api: Still creating... [00m20s elapsed]
+cloudstack_firewall.service: Still creating... [00m20s elapsed]
+cloudstack_firewall.service: Creation complete after 22s [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_firewall.admin: Still creating... [00m30s elapsed]
+cloudstack_port_forward.admin: Still creating... [00m30s elapsed]
+cloudstack_loadbalancer_rule.api: Creation complete after 28s [id=00000000-0000-4000-8000-2a8ed72b0fdf]
+cloudstack_firewall.admin: Still creating... [00m40s elapsed]
+cloudstack_port_forward.admin: Still creating... [00m40s elapsed]
+cloudstack_firewall.admin: Creation complete after 46s [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_port_forward.admin: Creation complete after 48s [id=00000000-0000-4000-8000-3546e6cfc01d]
+terraform_data.provision["mon"]: Creating...
+terraform_data.provision["data-1"]: Creating...
+terraform_data.provision["app-1"]: Creating...
+terraform_data.provision["data-2"]: Creating...
+terraform_data.provision["mon"]: Provisioning with 'remote-exec'...
+terraform_data.provision["mon"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["mon"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["mon"] (remote-exec):   User: ubuntu
+terraform_data.provision["mon"] (remote-exec):   Password: false
+terraform_data.provision["mon"] (remote-exec):   Private key: true
+terraform_data.provision["mon"] (remote-exec):   Certificate: false
+terraform_data.provision["mon"] (remote-exec):   SSH Agent: false
+terraform_data.provision["mon"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["mon"] (remote-exec):   Target Platform: unix
+terraform_data.provision["app-2"]: Creating...
+terraform_data.provision["data-3"]: Creating...
+terraform_data.provision["data-2"]: Provisioning with 'remote-exec'...
+terraform_data.provision["data-2"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["data-2"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["data-2"] (remote-exec):   User: ubuntu
+terraform_data.provision["data-2"] (remote-exec):   Password: false
+terraform_data.provision["data-2"] (remote-exec):   Private key: true
+terraform_data.provision["data-2"] (remote-exec):   Certificate: false
+terraform_data.provision["data-2"] (remote-exec):   SSH Agent: false
+terraform_data.provision["data-2"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["data-2"] (remote-exec):   Target Platform: unix
+terraform_data.provision["app-2"]: Provisioning with 'remote-exec'...
+terraform_data.provision["app-2"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["app-2"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["app-2"] (remote-exec):   User: ubuntu
+terraform_data.provision["app-2"] (remote-exec):   Password: false
+terraform_data.provision["app-2"] (remote-exec):   Private key: true
+terraform_data.provision["app-2"] (remote-exec):   Certificate: false
+terraform_data.provision["app-2"] (remote-exec):   SSH Agent: false
+terraform_data.provision["app-2"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["app-2"] (remote-exec):   Target Platform: unix
+terraform_data.provision["data-1"]: Provisioning with 'remote-exec'...
+terraform_data.provision["app-1"]: Provisioning with 'remote-exec'...
+terraform_data.provision["data-1"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["data-1"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["data-1"] (remote-exec):   User: ubuntu
+terraform_data.provision["data-1"] (remote-exec):   Password: false
+terraform_data.provision["data-1"] (remote-exec):   Private key: true
+terraform_data.provision["data-1"] (remote-exec):   Certificate: false
+terraform_data.provision["data-1"] (remote-exec):   SSH Agent: false
+terraform_data.provision["data-1"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["data-1"] (remote-exec):   Target Platform: unix
+terraform_data.provision["app-1"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["app-1"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["app-1"] (remote-exec):   User: ubuntu
+terraform_data.provision["app-1"] (remote-exec):   Password: false
+terraform_data.provision["app-1"] (remote-exec):   Private key: true
+terraform_data.provision["app-1"] (remote-exec):   Certificate: false
+terraform_data.provision["app-1"] (remote-exec):   SSH Agent: false
+terraform_data.provision["app-1"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["app-1"] (remote-exec):   Target Platform: unix
+terraform_data.provision["data-3"]: Provisioning with 'remote-exec'...
+terraform_data.provision["data-3"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["data-3"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["data-3"] (remote-exec):   User: ubuntu
+terraform_data.provision["data-3"] (remote-exec):   Password: false
+terraform_data.provision["data-3"] (remote-exec):   Private key: true
+terraform_data.provision["data-3"] (remote-exec):   Certificate: false
+terraform_data.provision["data-3"] (remote-exec):   SSH Agent: false
+terraform_data.provision["data-3"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["data-3"] (remote-exec):   Target Platform: unix
+terraform_data.provision["mon"] (remote-exec): Connected!
+terraform_data.provision["data-3"] (remote-exec): Connected!
+terraform_data.provision["data-1"] (remote-exec): Connected!
+terraform_data.provision["app-1"] (remote-exec): Connected!
+terraform_data.provision["data-2"] (remote-exec): Connected!
+terraform_data.provision["app-2"] (remote-exec): Connected!
+terraform_data.provision["data-1"]: Provisioning with 'file'...
+terraform_data.provision["app-1"]: Provisioning with 'file'...
+terraform_data.provision["data-3"]: Provisioning with 'file'...
+terraform_data.provision["app-2"]: Provisioning with 'file'...
+terraform_data.provision["mon"]: Provisioning with 'file'...
+terraform_data.provision["data-2"]: Provisioning with 'file'...
+terraform_data.provision["data-1"]: Provisioning with 'file'...
+terraform_data.provision["app-1"]: Provisioning with 'file'...
+terraform_data.provision["data-3"]: Provisioning with 'file'...
+terraform_data.provision["app-2"]: Provisioning with 'file'...
+terraform_data.provision["mon"]: Provisioning with 'file'...
+terraform_data.provision["data-2"]: Provisioning with 'file'...
+terraform_data.provision["data-1"]: Provisioning with 'file'...
+terraform_data.provision["app-1"]: Provisioning with 'file'...
+terraform_data.provision["data-3"]: Provisioning with 'file'...
+terraform_data.provision["mon"]: Provisioning with 'file'...
+terraform_data.provision["data-2"]: Provisioning with 'file'...
+terraform_data.provision["app-2"]: Provisioning with 'file'...
+terraform_data.provision["data-1"]: Provisioning with 'remote-exec'...
+terraform_data.provision["data-1"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["data-1"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["data-1"] (remote-exec):   User: ubuntu
+terraform_data.provision["data-1"] (remote-exec):   Password: false
+terraform_data.provision["data-1"] (remote-exec):   Private key: true
+terraform_data.provision["data-1"] (remote-exec):   Certificate: false
+terraform_data.provision["data-1"] (remote-exec):   SSH Agent: false
+terraform_data.provision["data-1"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["data-1"] (remote-exec):   Target Platform: unix
+terraform_data.provision["app-1"]: Provisioning with 'remote-exec'...
+terraform_data.provision["app-1"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["app-1"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["app-1"] (remote-exec):   User: ubuntu
+terraform_data.provision["app-1"] (remote-exec):   Password: false
+terraform_data.provision["app-1"] (remote-exec):   Private key: true
+terraform_data.provision["app-1"] (remote-exec):   Certificate: false
+terraform_data.provision["app-1"] (remote-exec):   SSH Agent: false
+terraform_data.provision["app-1"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["app-1"] (remote-exec):   Target Platform: unix
+terraform_data.provision["data-1"] (remote-exec): Connected!
+terraform_data.provision["app-1"] (remote-exec): Connected!
+terraform_data.provision["data-3"]: Provisioning with 'remote-exec'...
+terraform_data.provision["data-3"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["data-3"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["data-3"] (remote-exec):   User: ubuntu
+terraform_data.provision["data-3"] (remote-exec):   Password: false
+terraform_data.provision["data-3"] (remote-exec):   Private key: true
+terraform_data.provision["data-3"] (remote-exec):   Certificate: false
+terraform_data.provision["data-3"] (remote-exec):   SSH Agent: false
+terraform_data.provision["data-3"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["data-3"] (remote-exec):   Target Platform: unix
+terraform_data.provision["app-2"]: Provisioning with 'remote-exec'...
+terraform_data.provision["app-2"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["app-2"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["app-2"] (remote-exec):   User: ubuntu
+terraform_data.provision["app-2"] (remote-exec):   Password: false
+terraform_data.provision["app-2"] (remote-exec):   Private key: true
+terraform_data.provision["app-2"] (remote-exec):   Certificate: false
+terraform_data.provision["app-2"] (remote-exec):   SSH Agent: false
+terraform_data.provision["app-2"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["app-2"] (remote-exec):   Target Platform: unix
+terraform_data.provision["data-2"]: Provisioning with 'remote-exec'...
+terraform_data.provision["mon"]: Provisioning with 'remote-exec'...
+terraform_data.provision["data-2"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["data-2"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["data-2"] (remote-exec):   User: ubuntu
+terraform_data.provision["data-2"] (remote-exec):   Password: false
+terraform_data.provision["data-2"] (remote-exec):   Private key: true
+terraform_data.provision["data-2"] (remote-exec):   Certificate: false
+terraform_data.provision["data-2"] (remote-exec):   SSH Agent: false
+terraform_data.provision["data-2"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["data-2"] (remote-exec):   Target Platform: unix
+terraform_data.provision["mon"] (remote-exec): Connecting to remote host via SSH...
+terraform_data.provision["mon"] (remote-exec):   Host: <admin_ip>
+terraform_data.provision["mon"] (remote-exec):   User: ubuntu
+terraform_data.provision["mon"] (remote-exec):   Password: false
+terraform_data.provision["mon"] (remote-exec):   Private key: true
+terraform_data.provision["mon"] (remote-exec):   Certificate: false
+terraform_data.provision["mon"] (remote-exec):   SSH Agent: false
+terraform_data.provision["mon"] (remote-exec):   Checking Host Key: false
+terraform_data.provision["mon"] (remote-exec):   Target Platform: unix
+terraform_data.provision["data-3"] (remote-exec): Connected!
+terraform_data.provision["app-2"] (remote-exec): Connected!
+terraform_data.provision["data-2"] (remote-exec): Connected!
+terraform_data.provision["mon"] (remote-exec): Connected!
+terraform_data.provision["mon"]: Still creating... [00m10s elapsed]
+terraform_data.provision["data-3"]: Still creating... [00m10s elapsed]
+terraform_data.provision["app-1"]: Still creating... [00m10s elapsed]
+terraform_data.provision["data-1"]: Still creating... [00m10s elapsed]
+terraform_data.provision["data-2"]: Still creating... [00m10s elapsed]
+terraform_data.provision["app-2"]: Still creating... [00m10s elapsed]
+terraform_data.provision["mon"]: Still creating... [00m20s elapsed]
+terraform_data.provision["app-2"]: Still creating... [00m20s elapsed]
+terraform_data.provision["data-3"]: Still creating... [00m20s elapsed]
+terraform_data.provision["data-1"]: Still creating... [00m20s elapsed]
+terraform_data.provision["data-2"]: Still creating... [00m20s elapsed]
+terraform_data.provision["app-1"]: Still creating... [00m20s elapsed]
+terraform_data.provision["mon"]: Still creating... [00m30s elapsed]
+terraform_data.provision["data-3"]: Still creating... [00m30s elapsed]
+terraform_data.provision["data-1"]: Still creating... [00m30s elapsed]
+terraform_data.provision["app-2"]: Still creating... [00m30s elapsed]
+terraform_data.provision["data-2"]: Still creating... [00m30s elapsed]
+terraform_data.provision["app-1"]: Still creating... [00m30s elapsed]
+terraform_data.provision["mon"]: Still creating... [00m40s elapsed]
+terraform_data.provision["data-3"]: Still creating... [00m40s elapsed]
+terraform_data.provision["app-1"]: Still creating... [00m40s elapsed]
+terraform_data.provision["data-2"]: Still creating... [00m40s elapsed]
+terraform_data.provision["app-2"]: Still creating... [00m40s elapsed]
+terraform_data.provision["data-1"]: Still creating... [00m40s elapsed]
+terraform_data.provision["mon"]: Still creating... [00m50s elapsed]
+terraform_data.provision["data-3"]: Still creating... [00m50s elapsed]
+terraform_data.provision["data-2"]: Still creating... [00m50s elapsed]
+terraform_data.provision["app-2"]: Still creating... [00m50s elapsed]
+terraform_data.provision["app-1"]: Still creating... [00m50s elapsed]
+terraform_data.provision["data-1"]: Still creating... [00m50s elapsed]
+terraform_data.provision["mon"]: Still creating... [01m00s elapsed]
+terraform_data.provision["data-1"]: Still creating... [01m00s elapsed]
+terraform_data.provision["data-3"]: Still creating... [01m00s elapsed]
+terraform_data.provision["data-2"]: Still creating... [01m00s elapsed]
+terraform_data.provision["app-2"]: Still creating... [01m00s elapsed]
+terraform_data.provision["app-1"]: Still creating... [01m00s elapsed]
+terraform_data.provision["mon"]: Still creating... [01m10s elapsed]
+terraform_data.provision["app-1"]: Still creating... [01m10s elapsed]
+terraform_data.provision["data-3"]: Still creating... [01m10s elapsed]
+terraform_data.provision["app-2"]: Still creating... [01m10s elapsed]
+terraform_data.provision["data-2"]: Still creating... [01m10s elapsed]
+terraform_data.provision["data-1"]: Still creating... [01m10s elapsed]
+terraform_data.provision["mon"]: Still creating... [01m20s elapsed]
+terraform_data.provision["data-1"]: Still creating... [01m20s elapsed]
+terraform_data.provision["app-1"]: Still creating... [01m20s elapsed]
+terraform_data.provision["data-3"]: Still creating... [01m20s elapsed]
+terraform_data.provision["app-2"]: Still creating... [01m20s elapsed]
+terraform_data.provision["data-2"]: Still creating... [01m20s elapsed]
+terraform_data.provision["mon"]: Still creating... [01m30s elapsed]
+terraform_data.provision["data-1"]: Still creating... [01m30s elapsed]
+terraform_data.provision["data-3"]: Still creating... [01m30s elapsed]
+terraform_data.provision["data-2"]: Still creating... [01m30s elapsed]
+terraform_data.provision["app-1"]: Still creating... [01m30s elapsed]
+terraform_data.provision["app-2"]: Still creating... [01m30s elapsed]
+terraform_data.provision["mon"]: Still creating... [01m40s elapsed]
+terraform_data.provision["data-3"]: Still creating... [01m40s elapsed]
+terraform_data.provision["app-1"]: Still creating... [01m40s elapsed]
+terraform_data.provision["data-2"]: Still creating... [01m40s elapsed]
+terraform_data.provision["data-1"]: Still creating... [01m40s elapsed]
+terraform_data.provision["app-2"]: Still creating... [01m40s elapsed]
+terraform_data.provision["mon"]: Still creating... [01m50s elapsed]
+terraform_data.provision["app-2"]: Still creating... [01m50s elapsed]
+terraform_data.provision["data-1"]: Still creating... [01m50s elapsed]
+terraform_data.provision["app-1"]: Still creating... [01m50s elapsed]
+terraform_data.provision["data-2"]: Still creating... [01m50s elapsed]
+terraform_data.provision["data-3"]: Still creating... [01m50s elapsed]
+terraform_data.provision["mon"]: Still creating... [02m00s elapsed]
+terraform_data.provision["app-2"]: Still creating... [02m00s elapsed]
+terraform_data.provision["data-3"]: Still creating... [02m00s elapsed]
+terraform_data.provision["data-2"]: Still creating... [02m00s elapsed]
+terraform_data.provision["app-1"]: Still creating... [02m00s elapsed]
+terraform_data.provision["data-1"]: Still creating... [02m00s elapsed]
+terraform_data.provision["mon"]: Still creating... [02m10s elapsed]
+terraform_data.provision["data-1"]: Still creating... [02m10s elapsed]
+terraform_data.provision["app-1"]: Still creating... [02m10s elapsed]
+terraform_data.provision["data-2"]: Still creating... [02m10s elapsed]
+terraform_data.provision["data-3"]: Still creating... [02m10s elapsed]
+terraform_data.provision["app-2"]: Still creating... [02m10s elapsed]
+terraform_data.provision["mon"]: Still creating... [02m20s elapsed]
+terraform_data.provision["app-2"]: Still creating... [02m20s elapsed]
+terraform_data.provision["data-3"]: Still creating... [02m20s elapsed]
+terraform_data.provision["data-2"]: Still creating... [02m20s elapsed]
+terraform_data.provision["app-1"]: Still creating... [02m20s elapsed]
+terraform_data.provision["data-1"]: Still creating... [02m20s elapsed]
+terraform_data.provision["mon"]: Still creating... [02m30s elapsed]
+terraform_data.provision["data-1"]: Still creating... [02m30s elapsed]
+terraform_data.provision["app-2"]: Still creating... [02m30s elapsed]
+terraform_data.provision["data-3"]: Still creating... [02m30s elapsed]
+terraform_data.provision["data-2"]: Still creating... [02m30s elapsed]
+terraform_data.provision["app-1"]: Still creating... [02m30s elapsed]
+terraform_data.provision["app-1"] (remote-exec): Get:52 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata [1588 B]
+terraform_data.provision["app-1"] (remote-exec): Get:53 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [212 B]
+terraform_data.provision["app-1"] (remote-exec): Get:54 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata [116 B]
+terraform_data.provision["app-1"] (remote-exec): Get:55 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+terraform_data.provision["app-1"] (remote-exec): Get:56 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse Translation-en [340 B]
+terraform_data.provision["app-1"] (remote-exec): Get:57 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+terraform_data.provision["app-1"] (remote-exec): Get:58 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+terraform_data.provision["app-1"] (remote-exec): Fetched 39.2 MB in 11s (3477 kB/s)
+terraform_data.provision["app-1"] (remote-exec): Reading package lists...
+terraform_data.provision["app-1"] (remote-exec): Synchronizing state of prometheus-node-exporter.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+terraform_data.provision["app-1"] (remote-exec): Executing: /usr/lib/systemd/systemd-sysv-install enable prometheus-node-exporter
+terraform_data.provision["app-1"] (remote-exec): [install] 2026-12-13T11:46:31Z egress watch
+terraform_data.provision["app-1"] (remote-exec): Created symlink /etc/systemd/system/timers.target.wants/yoe-egress-watch.timer → /etc/systemd/system/yoe-egress-watch.timer.
+terraform_data.provision["app-1"] (remote-exec): [install] 2026-12-13T11:46:31Z access separation / audit forwarding (S3)
+terraform_data.provision["app-1"] (remote-exec): [install] 2026-12-13T11:46:32Z host firewall
+terraform_data.provision["app-1"] (remote-exec): Status: active
+terraform_data.provision["app-1"] (remote-exec): Logging: on (low)
+terraform_data.provision["app-1"] (remote-exec): Default: deny (incoming), allow (outgoing), deny (routed)
+terraform_data.provision["app-1"] (remote-exec): New profiles: skip
+
+terraform_data.provision["app-1"] (remote-exec): [install] 2026-12-13T11:46:33Z role: app
+terraform_data.provision["app-1"] (remote-exec): time="2026-12-13T11:46:33Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+terraform_data.provision["app-1"] (remote-exec):  Container yoe-app-api-1  Creating
+terraform_data.provision["app-1"] (remote-exec):  Container yoe-app-api-1  Created
+terraform_data.provision["app-1"] (remote-exec):  Container yoe-app-api-1  Starting
+terraform_data.provision["app-1"] (remote-exec):  Container yoe-app-api-1  Started
+terraform_data.provision["app-1"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 8443 after 1 ms: Couldn't connect to server
+terraform_data.provision["app-1"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 8443 after 0 ms: Couldn't connect to server
+terraform_data.provision["app-1"] (remote-exec): [app] healthy after 3s
+terraform_data.provision["app-1"] (remote-exec): [install] 2026-12-13T11:47:18Z done
+terraform_data.provision["app-1"]: Creation complete after 2m35s [id=00000000-0000-4000-8000-cdab99808474]
+terraform_data.provision["data-1"] (remote-exec): Default: deny (incoming), allow (outgoing), deny (routed)
+terraform_data.provision["data-1"] (remote-exec): New profiles: skip
+
+terraform_data.provision["data-1"] (remote-exec): [install] 2026-12-13T11:46:36Z role: data
+terraform_data.provision["data-1"] (remote-exec):  valkey Pulling
+terraform_data.provision["data-1"] (remote-exec):  valkey-exporter Pulling
+terraform_data.provision["data-1"] (remote-exec):  postgres Pulling
+terraform_data.provision["data-1"] (remote-exec):  postgres-exporter Pulling
+terraform_data.provision["data-1"] (remote-exec):  valkey-exporter Pulled
+terraform_data.provision["data-1"] (remote-exec):  postgres-exporter Pulled
+terraform_data.provision["data-1"] (remote-exec):  valkey Pulled
+terraform_data.provision["data-1"] (remote-exec):  postgres Pulled
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-1  Creating
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-exporter-1  Creating
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-1  Creating
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-exporter-1  Creating
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-1  Created
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-exporter-1  Created
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-1  Created
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-exporter-1  Created
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-exporter-1  Starting
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-1  Starting
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-exporter-1  Starting
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-1  Starting
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-exporter-1  Started
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-1  Started
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-valkey-exporter-1  Started
+terraform_data.provision["data-1"] (remote-exec):  Container yoe-data-postgres-1  Started
+terraform_data.provision["data-1"] (remote-exec): [data] postgres ready after 3s as primary
+terraform_data.provision["data-1"] (remote-exec): [install] 2026-12-13T11:47:21Z done
+terraform_data.provision["data-1"]: Creation complete after 2m38s [id=00000000-0000-4000-8000-552dffd426a5]
+terraform_data.provision["mon"]: Still creating... [02m40s elapsed]
+terraform_data.provision["data-2"]: Still creating... [02m40s elapsed]
+terraform_data.provision["app-2"]: Still creating... [02m40s elapsed]
+terraform_data.provision["data-3"]: Still creating... [02m40s elapsed]
+terraform_data.provision["data-3"] (remote-exec): Get:57 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+terraform_data.provision["data-3"] (remote-exec): Get:58 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+terraform_data.provision["data-3"] (remote-exec): Fetched 39.2 MB in 9s (4344 kB/s)
+terraform_data.provision["data-3"] (remote-exec): Reading package lists...
+terraform_data.provision["data-3"] (remote-exec): Synchronizing state of prometheus-node-exporter.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+terraform_data.provision["data-3"] (remote-exec): Executing: /usr/lib/systemd/systemd-sysv-install enable prometheus-node-exporter
+terraform_data.provision["data-3"] (remote-exec): [install] 2026-12-13T11:46:37Z egress watch
+terraform_data.provision["data-3"] (remote-exec): Created symlink /etc/systemd/system/timers.target.wants/yoe-egress-watch.timer → /etc/systemd/system/yoe-egress-watch.timer.
+terraform_data.provision["data-3"] (remote-exec): [install] 2026-12-13T11:46:37Z access separation / audit forwarding (S3)
+terraform_data.provision["data-3"] (remote-exec): [install] 2026-12-13T11:46:38Z host firewall
+terraform_data.provision["data-3"] (remote-exec): Status: active
+terraform_data.provision["data-3"] (remote-exec): Logging: on (low)
+terraform_data.provision["data-3"] (remote-exec): Default: deny (incoming), allow (outgoing), deny (routed)
+terraform_data.provision["data-3"] (remote-exec): New profiles: skip
+
+terraform_data.provision["data-3"] (remote-exec): [install] 2026-12-13T11:46:40Z role: data
+terraform_data.provision["data-3"] (remote-exec):  postgres-exporter Pulling
+terraform_data.provision["data-3"] (remote-exec):  postgres Pulling
+terraform_data.provision["data-3"] (remote-exec):  postgres-exporter Pulled
+terraform_data.provision["data-3"] (remote-exec):  postgres Pulled
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-1  Creating
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-exporter-1  Creating
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-exporter-1  Created
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-1  Created
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-1  Starting
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-exporter-1  Starting
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-exporter-1  Started
+terraform_data.provision["data-3"] (remote-exec):  Container yoe-data-postgres-1  Started
+terraform_data.provision["data-3"] (remote-exec): [data] postgres ready after 9s as standby
+terraform_data.provision["data-3"] (remote-exec): [install] 2026-12-13T11:47:32Z done
+terraform_data.provision["data-3"]: Creation complete after 2m48s [id=00000000-0000-4000-8000-a9c50592c6ed]
+terraform_data.provision["data-2"] (remote-exec): Get:57 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+terraform_data.provision["data-2"] (remote-exec): Get:58 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+terraform_data.provision["data-2"] (remote-exec): Fetched 39.2 MB in 12s (3384 kB/s)
+terraform_data.provision["data-2"] (remote-exec): Reading package lists...
+terraform_data.provision["data-2"] (remote-exec): Synchronizing state of prometheus-node-exporter.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+terraform_data.provision["data-2"] (remote-exec): Executing: /usr/lib/systemd/systemd-sysv-install enable prometheus-node-exporter
+terraform_data.provision["data-2"] (remote-exec): [install] 2026-12-13T11:46:34Z egress watch
+terraform_data.provision["data-2"] (remote-exec): Created symlink /etc/systemd/system/timers.target.wants/yoe-egress-watch.timer → /etc/systemd/system/yoe-egress-watch.timer.
+terraform_data.provision["data-2"] (remote-exec): [install] 2026-12-13T11:46:34Z access separation / audit forwarding (S3)
+terraform_data.provision["data-2"] (remote-exec): [install] 2026-12-13T11:46:34Z host firewall
+terraform_data.provision["data-2"] (remote-exec): Status: active
+terraform_data.provision["data-2"] (remote-exec): Logging: on (low)
+terraform_data.provision["data-2"] (remote-exec): Default: deny (incoming), allow (outgoing), deny (routed)
+terraform_data.provision["data-2"] (remote-exec): New profiles: skip
+
+terraform_data.provision["data-2"] (remote-exec): [install] 2026-12-13T11:46:36Z role: data
+terraform_data.provision["data-2"] (remote-exec):  postgres-exporter Pulling
+terraform_data.provision["data-2"] (remote-exec):  postgres Pulling
+terraform_data.provision["data-2"] (remote-exec):  postgres-exporter Pulled
+terraform_data.provision["data-2"] (remote-exec):  postgres Pulled
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-1  Creating
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-exporter-1  Creating
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-1  Created
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-exporter-1  Created
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-1  Starting
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-exporter-1  Starting
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-exporter-1  Started
+terraform_data.provision["data-2"] (remote-exec):  Container yoe-data-postgres-1  Started
+terraform_data.provision["data-2"] (remote-exec): [data] postgres ready after 11s as standby
+terraform_data.provision["data-2"] (remote-exec): [install] 2026-12-13T11:47:32Z done
+terraform_data.provision["data-2"]: Creation complete after 2m49s [id=00000000-0000-4000-8000-fea3e8e9ca13]
+terraform_data.provision["app-2"] (remote-exec): Get:52 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/universe amd64 c-n-f Metadata [1588 B]
+terraform_data.provision["app-2"] (remote-exec): Get:53 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 Components [212 B]
+terraform_data.provision["app-2"] (remote-exec): Get:54 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/restricted amd64 c-n-f Metadata [116 B]
+terraform_data.provision["app-2"] (remote-exec): Get:55 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Packages [748 B]
+terraform_data.provision["app-2"] (remote-exec): Get:56 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse Translation-en [340 B]
+terraform_data.provision["app-2"] (remote-exec): Get:57 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 Components [212 B]
+terraform_data.provision["app-2"] (remote-exec): Get:58 http://lab.clouds.archive.ubuntu.com/ubuntu noble-backports/multiverse amd64 c-n-f Metadata [116 B]
+terraform_data.provision["app-2"] (remote-exec): Fetched 39.2 MB in 12s (3187 kB/s)
+terraform_data.provision["app-2"] (remote-exec): Reading package lists...
+terraform_data.provision["app-2"] (remote-exec): Synchronizing state of prometheus-node-exporter.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+terraform_data.provision["app-2"] (remote-exec): Executing: /usr/lib/systemd/systemd-sysv-install enable prometheus-node-exporter
+terraform_data.provision["app-2"] (remote-exec): [install] 2026-12-13T11:46:38Z egress watch
+terraform_data.provision["app-2"] (remote-exec): Created symlink /etc/systemd/system/timers.target.wants/yoe-egress-watch.timer → /etc/systemd/system/yoe-egress-watch.timer.
+terraform_data.provision["app-2"] (remote-exec): [install] 2026-12-13T11:46:38Z access separation / audit forwarding (S3)
+terraform_data.provision["app-2"] (remote-exec): [install] 2026-12-13T11:46:39Z host firewall
+terraform_data.provision["app-2"] (remote-exec): Status: active
+terraform_data.provision["app-2"] (remote-exec): Logging: on (low)
+terraform_data.provision["app-2"] (remote-exec): Default: deny (incoming), allow (outgoing), deny (routed)
+terraform_data.provision["app-2"] (remote-exec): New profiles: skip
+
+terraform_data.provision["app-2"] (remote-exec): [install] 2026-12-13T11:46:40Z role: app
+terraform_data.provision["app-2"] (remote-exec): time="2026-12-13T11:46:40Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+terraform_data.provision["app-2"] (remote-exec):  Container yoe-app-api-1  Creating
+terraform_data.provision["app-2"] (remote-exec):  Container yoe-app-api-1  Created
+terraform_data.provision["app-2"] (remote-exec):  Container yoe-app-api-1  Starting
+terraform_data.provision["app-2"] (remote-exec):  Container yoe-app-api-1  Started
+terraform_data.provision["app-2"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 8443 after 0 ms: Couldn't connect to server
+terraform_data.provision["app-2"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 8443 after 0 ms: Couldn't connect to server
+terraform_data.provision["app-2"] (remote-exec): [app] healthy after 3s
+terraform_data.provision["app-2"] (remote-exec): [install] 2026-12-13T11:47:32Z done
+terraform_data.provision["app-2"]: Creation complete after 2m49s [id=00000000-0000-4000-8000-08734b4cded3]
+terraform_data.provision["mon"]: Still creating... [02m50s elapsed]
+terraform_data.provision["mon"]: Still creating... [03m00s elapsed]
+terraform_data.provision["mon"]: Still creating... [03m10s elapsed]
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-blackbox-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alertmanager-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-grafana-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-pg-watchdog-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alert-logger-1  Creating
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-prometheus-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-mockpg-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alert-logger-1  Created
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-mockpg-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-prometheus-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alertmanager-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-blackbox-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-grafana-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-pg-watchdog-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-pg-watchdog-1  Started
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alert-logger-1  Starting
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-blackbox-1  Started
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-grafana-1  Started
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-mockpg-1  Started
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-prometheus-1  Started
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alertmanager-1  Started
+terraform_data.provision["mon"] (remote-exec):  Container yoe-mon-alert-logger-1  Started
+terraform_data.provision["mon"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 9090 after 2 ms: Couldn't connect to server
+terraform_data.provision["mon"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect to server
+terraform_data.provision["mon"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect to server
+terraform_data.provision["mon"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect to server
+terraform_data.provision["mon"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect to server
+terraform_data.provision["mon"] (remote-exec): curl: (7) Failed to connect to 127.0.0.1 port 3000 after 0 ms: Couldn't connect to server
+terraform_data.provision["mon"] (remote-exec): [mon] prometheus + grafana ready after 7s
+terraform_data.provision["mon"] (remote-exec): [install] 2026-12-13T11:47:57Z done
+terraform_data.provision["mon"]: Creation complete after 3m14s [id=00000000-0000-4000-8000-6bf840260e24]
+
+Apply complete! Resources: 20 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+admin_ip = "<admin_ip>"
+grafana_url = "http://<admin_ip>:3000"
+lab_env = <<EOT
+SERVICE_IP=<service_ip>
+ADMIN_IP=<admin_ip>
+PROM_URL=http://<admin_ip>:9090
+APP_NODES="app-1 app-2"
+DATA_NODES="data-1 data-2 data-3"
+
+EOT
+nodes = {
+  "app-1" = {
+    "private_ip" = "172.29.9.11"
+    "role" = "app"
+    "ssh" = "ssh -p 2201 ubuntu@<admin_ip>"
+  }
+  "app-2" = {
+    "private_ip" = "172.29.9.12"
+    "role" = "app"
+    "ssh" = "ssh -p 2202 ubuntu@<admin_ip>"
+  }
+  "data-1" = {
+    "private_ip" = "172.29.9.21"
+    "role" = "data"
+    "ssh" = "ssh -p 2221 ubuntu@<admin_ip>"
+  }
+  "data-2" = {
+    "private_ip" = "172.29.9.22"
+    "role" = "data"
+    "ssh" = "ssh -p 2222 ubuntu@<admin_ip>"
+  }
+  "data-3" = {
+    "private_ip" = "172.29.9.23"
+    "role" = "data"
+    "ssh" = "ssh -p 2223 ubuntu@<admin_ip>"
+  }
+  "mon" = {
+    "private_ip" = "172.29.9.31"
+    "role" = "mon"
+    "ssh" = "ssh -p 2231 ubuntu@<admin_ip>"
+  }
+}
+prometheus_url = "http://<admin_ip>:9090"
+service_ip = "<service_ip>"
+service_url = "https://<service_ip>"
+ssh_config = <<EOT
+Host app-1
+  HostName <admin_ip>
+  Port 2201
+  User ubuntu
+  IdentityFile ~/.ssh/yoe_ed25519
+  StrictHostKeyChecking accept-new
+  ConnectTimeout 5
+
+Host app-2
+  HostName <admin_ip>
+  Port 2202
+  User ubuntu
+  IdentityFile ~/.ssh/yoe_ed25519
+  StrictHostKeyChecking accept-new
+  ConnectTimeout 5
+
+Host data-1
+  HostName <admin_ip>
+  Port 2221
+  User ubuntu
+  IdentityFile ~/.ssh/yoe_ed25519
+  StrictHostKeyChecking accept-new
+  ConnectTimeout 5
+
+Host data-2
+  HostName <admin_ip>
+  Port 2222
+  User ubuntu
+  IdentityFile ~/.ssh/yoe_ed25519
+  StrictHostKeyChecking accept-new
+  ConnectTimeout 5
+
+Host data-3
+  HostName <admin_ip>
+  Port 2223
+  User ubuntu
+  IdentityFile ~/.ssh/yoe_ed25519
+  StrictHostKeyChecking accept-new
+  ConnectTimeout 5
+
+Host mon
+  HostName <admin_ip>
+  Port 2231
+  User ubuntu
+  IdentityFile ~/.ssh/yoe_ed25519
+  StrictHostKeyChecking accept-new
+  ConnectTimeout 5
+
+EOT

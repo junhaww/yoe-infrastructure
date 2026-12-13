@@ -1,0 +1,192 @@
+data.cloudstack_service_offering.mon: Reading...
+data.cloudstack_service_offering.data: Reading...
+data.cloudstack_zone.this: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_service_offering.app: Reading...
+data.cloudstack_zone.this: Read complete after 0s [id=00000000-0000-4000-8000-66195b1ee0e7]
+cloudstack_network.main: Refreshing state... [id=00000000-0000-4000-8000-9383d983b7de]
+data.cloudstack_service_offering.mon: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.data: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_service_offering.app: Read complete after 0s [id=00000000-0000-4000-8000-578d0d9551b8]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=00000000-0000-4000-8000-df1ecc660fa8]
+cloudstack_instance.node["data-3"]: Refreshing state... [id=00000000-0000-4000-8000-c812ec10adc7]
+cloudstack_instance.node["data-2"]: Refreshing state... [id=00000000-0000-4000-8000-2b4cdab078bc]
+cloudstack_instance.node["mon"]: Refreshing state... [id=00000000-0000-4000-8000-8e75bac45c9f]
+cloudstack_instance.node["data-1"]: Refreshing state... [id=00000000-0000-4000-8000-3490a32093e7]
+cloudstack_instance.node["app-2"]: Refreshing state... [id=00000000-0000-4000-8000-7ab84d12fc87]
+cloudstack_instance.node["app-1"]: Refreshing state... [id=00000000-0000-4000-8000-4acf9e12d538]
+cloudstack_ipaddress.service: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_ipaddress.admin: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_egress_firewall.main: Refreshing state... [id=00000000-0000-4000-8000-9383d983b7de]
+cloudstack_firewall.service: Refreshing state... [id=00000000-0000-4000-8000-3546e6cfc01d]
+cloudstack_loadbalancer_rule.api: Refreshing state... [id=00000000-0000-4000-8000-8abb76f6b9f7]
+cloudstack_firewall.admin: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+cloudstack_port_forward.admin: Refreshing state... [id=00000000-0000-4000-8000-98ff6cd738f7]
+terraform_data.provision["data-3"]: Refreshing state... [id=00000000-0000-4000-8000-628998b39dc6]
+terraform_data.provision["data-1"]: Refreshing state... [id=00000000-0000-4000-8000-74138d3a7b0a]
+terraform_data.provision["mon"]: Refreshing state... [id=00000000-0000-4000-8000-4d0c69a27684]
+terraform_data.provision["app-1"]: Refreshing state... [id=00000000-0000-4000-8000-c2f4610742bd]
+terraform_data.provision["app-2"]: Refreshing state... [id=00000000-0000-4000-8000-d2d5b7332fe1]
+terraform_data.provision["data-2"]: Refreshing state... [id=00000000-0000-4000-8000-bad4c8949dad]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # cloudstack_firewall.admin will be updated in-place
+  ~ resource "cloudstack_firewall" "admin" {
+        id            = "00000000-0000-4000-8000-98ff6cd738f7"
+        # (3 unchanged attributes hidden)
+
+      - rule {
+          - cidr_list = [
+              - "192.0.2.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "2201",
+              - "2202",
+              - "2221",
+              - "2222",
+              - "2223",
+              - "2231",
+              - "3000",
+              - "9090",
+              - "9093",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "2201" = "00000000-0000-4000-8000-a6de88e4cb02"
+              - "2202" = "00000000-0000-4000-8000-1d3d09431473"
+              - "2221" = "00000000-0000-4000-8000-e6c02e2dc39d"
+              - "2222" = "00000000-0000-4000-8000-2c88f311439f"
+              - "2223" = "00000000-0000-4000-8000-9ad4d62c2ca6"
+              - "2231" = "00000000-0000-4000-8000-40b2dea072c9"
+              - "3000" = "00000000-0000-4000-8000-0c62d85108f5"
+              - "9090" = "00000000-0000-4000-8000-dfa23a07c8cd"
+              - "9093" = "00000000-0000-4000-8000-eb176109258e"
+            } -> null
+        }
+      + rule {
+          + cidr_list = [
+              + "198.51.100.0/16",
+              + "192.0.2.0/24",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "2201",
+              + "2202",
+              + "2221",
+              + "2222",
+              + "2223",
+              + "2231",
+              + "3000",
+              + "9090",
+              + "9093",
+            ]
+          + protocol  = "tcp"
+          + uuids     = (known after apply)
+        }
+    }
+
+  # cloudstack_firewall.service will be updated in-place
+  ~ resource "cloudstack_firewall" "service" {
+        id            = "00000000-0000-4000-8000-3546e6cfc01d"
+        # (3 unchanged attributes hidden)
+
+      - rule {
+          - cidr_list = [
+              - "192.0.2.0/24",
+            ] -> null
+          - icmp_code = 0 -> null
+          - icmp_type = 0 -> null
+          - ports     = [
+              - "443",
+            ] -> null
+          - protocol  = "tcp" -> null
+          - uuids     = {
+              - "443" = "00000000-0000-4000-8000-757c76cdedd9"
+            } -> null
+        }
+      + rule {
+          + cidr_list = [
+              + "198.51.100.0/16",
+              + "192.0.2.0/24",
+            ]
+          + icmp_code = (known after apply)
+          + icmp_type = (known after apply)
+          + ports     = [
+              + "443",
+            ]
+          + protocol  = "tcp"
+          + uuids     = (known after apply)
+        }
+    }
+
+  # terraform_data.provision["app-1"] is tainted, so must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-c2f4610742bd" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # terraform_data.provision["app-2"] is tainted, so must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-d2d5b7332fe1" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # terraform_data.provision["data-1"] is tainted, so must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-74138d3a7b0a" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # terraform_data.provision["data-2"] is tainted, so must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-bad4c8949dad" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # terraform_data.provision["data-3"] is tainted, so must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-628998b39dc6" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+  # terraform_data.provision["mon"] is tainted, so must be replaced
+-/+ resource "terraform_data" "provision" {
+      ~ id               = "00000000-0000-4000-8000-4d0c69a27684" -> (known after apply)
+      ~ triggers_replace = {
+          ~ env_hash    = (sensitive value)
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+Plan: 6 to add, 2 to change, 6 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tf.plan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tf.plan"

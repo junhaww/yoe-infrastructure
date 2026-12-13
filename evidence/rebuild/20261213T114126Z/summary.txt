@@ -1,0 +1,7 @@
+state empty after destroy
+state address list identical
+plan after apply: No changes
+destroy_seconds=76
+apply_seconds=314            # VM 생성 + 네트워크 규칙 + 서버 안 구성(provisioner) 포함
+service_ready_after_apply_seconds=0
+total_rebuild_seconds=314     # 빈 상태에서 서비스 응답까지 = 전체 재구축 RTO

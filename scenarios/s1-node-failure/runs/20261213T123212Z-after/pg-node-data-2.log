@@ -1,0 +1,7 @@
+[pg-node] 2026-12-13T12:29:51Z node=data-2 initial_role=standby peers=172.29.9.21,172.29.9.23 primary_found=''
+[pg-node] 2026-12-13T12:29:51Z starting with existing data as primary (no other primary reachable)
+[pg-node] 2026-12-13T12:40:41Z node=data-2 initial_role=standby peers=172.29.9.21,172.29.9.23 primary_found='172.29.9.21'
+[pg-node] 2026-12-13T12:40:41Z another node (172.29.9.21) is primary -> fence myself and rejoin as its standby
+[pg-node] 2026-12-13T12:40:41Z moving old data aside: /var/lib/postgresql/data/pgdata.fenced-20261213T124041Z
+[pg-node] 2026-12-13T12:40:41Z pg_basebackup from 172.29.9.21
+[pg-node] 2026-12-13T12:40:45Z clone complete (standby of 172.29.9.21)

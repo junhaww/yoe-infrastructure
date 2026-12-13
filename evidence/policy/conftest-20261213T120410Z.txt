@@ -1,0 +1,3 @@
+[33mWARN[0m - plan.json - main - [R7] cloudstack_egress_firewall.main: egress tcp 포트 범위 1-65535 가 너무 넓다 (허용 목록으로 좁힐 것)
+
+[33m7 tests, 6 passed, 1 warning, 0 failures, 0 exceptions[0m

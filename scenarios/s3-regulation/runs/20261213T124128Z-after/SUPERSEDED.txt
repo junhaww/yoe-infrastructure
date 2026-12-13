@@ -1,0 +1,1 @@
+SUPERSEDED: mon rsyslog 가 AppArmor 에 막혀 중앙 수집 2항목 미충족(17/19). audit-server.sh 수정·apply(20261213T124413Z) 후 재점검 결과가 최종.

@@ -1,0 +1,102 @@
+name: yoe-mon
+
+# 모든 서비스는 host 네트워크로 띄워 ufw 규칙이 그대로 적용되게 한다.
+# 외부(VPN)에 열리는 것은 Grafana 3000, Prometheus 9090, Alertmanager 9093 뿐이다 (VR 포트포워딩 + ufw).
+services:
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    network_mode: host
+    restart: unless-stopped
+    user: "65534:65534"
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=15d
+      - --web.listen-address=:9090
+      - --web.enable-lifecycle
+    volumes:
+      - ./rendered/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/rules.yml:/etc/prometheus/rules.yml:ro
+      - /srv/prometheus:/prometheus
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/alertmanager/alertmanager.yml
+      - --storage.path=/alertmanager
+      - --web.listen-address=:9093
+      - --cluster.listen-address=
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - /srv/alertmanager:/alertmanager
+
+  blackbox:
+    image: prom/blackbox-exporter:v0.25.0
+    network_mode: host
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/blackbox/blackbox.yml
+      - --web.listen-address=127.0.0.1:9115
+    volumes:
+      - ./blackbox.yml:/etc/blackbox/blackbox.yml:ro
+
+  grafana:
+    image: grafana/grafana-oss:11.3.1
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_SERVER_HTTP_PORT: "3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - /srv/grafana:/var/lib/grafana
+
+  # DB 감시기: 역할 판정, 지표 노출, (AUTO_FAILOVER=true 일 때) standby 승격
+  pg-watchdog:
+    build: ./ops
+    image: yoe-ops:local
+    network_mode: host
+    restart: unless-stopped
+    env_file: /etc/yoe/node.env
+    command: ["python", "/srv/ops/watchdog.py"]
+    volumes:
+      - /var/log/yoe:/var/log/yoe
+
+  # Alertmanager 웹훅을 받아 경보 발생·해소 시각을 파일에 남긴다 (시나리오 타임라인 근거)
+  alert-logger:
+    build: ./ops
+    image: yoe-ops:local
+    network_mode: host
+    restart: unless-stopped
+    command: ["python", "/srv/ops/alert_logger.py"]
+    environment:
+      HEALTH_PORT: "9095"
+    volumes:
+      - /var/log/yoe:/var/log/yoe
+    depends_on: [pg-watchdog]
+
+  # 모의 PG (결제대행). 앱 서버만 접근 (ufw 9400). 승인 기록은 /srv/mockpg 에 남는다
+  mockpg:
+    image: python:3.12-slim
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      PG_API_KEY: ${PG_API_KEY}
+      MOCKPG_DB: /data/mockpg.sqlite
+      MOCKPG_PORT: "9400"
+      PYTHONUNBUFFERED: "1"
+    command: ["python", "/srv/mockpg/server.py"]
+    volumes:
+      - ./mockpg:/srv/mockpg:ro
+      - /srv/mockpg:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9400/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s

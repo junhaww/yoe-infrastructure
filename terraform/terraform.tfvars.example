@@ -1,0 +1,38 @@
+# 이 파일을 terraform.tfvars 로 복사해 값을 채운다. terraform.tfvars 는 .gitignore 대상이다.
+#   cp terraform.tfvars.example terraform.tfvars
+# 비밀 값 만들기 (Git Bash):
+#   16~24자: openssl rand -base64 32 | tr -dc 'A-Za-z0-9' | head -c 24
+#   43자 키: openssl rand -base64 32 | tr '+/' '-_' | tr -d '='      ← pii_encryption_key
+#   32자+  : openssl rand -base64 48 | tr -dc 'A-Za-z0-9' | head -c 40 ← session_secret
+
+api_key     = "REPLACE_ME"
+secret_key  = "REPLACE_ME"
+name_prefix = "32235033"
+
+# 학교 VPN 대역 (1주차 실습에서 확인한 값)
+admin_cidrs   = ["192.0.2.0/24"]
+service_cidrs = ["192.0.2.0/24"]
+
+# ssh-keygen -t ed25519 -f ~/.ssh/yoe_ed25519 -C yoe-ops 로 만든 운영자 키
+ssh_public_key       = "ssh-ed25519 AAAA...REPLACE_ME yoe-ops"
+ssh_private_key_path = "~/.ssh/yoe_ed25519"
+
+console_password        = "REPLACE_ME_12chars"
+db_admin_password       = "REPLACE_ME_16chars_min"
+db_app_password         = "REPLACE_ME_16chars_min"
+db_replication_password = "REPLACE_ME_16chars_min"
+db_monitor_password     = "REPLACE_ME_16chars_min"
+cache_password          = "REPLACE_ME_16chars_min"
+grafana_admin_password  = "REPLACE_ME_16chars_min"
+pii_encryption_key      = "REPLACE_ME_43chars_urlsafe_base64_of_32_bytes"
+session_secret          = "REPLACE_ME_32chars_minimum_random_string"
+pg_api_key              = "REPLACE_ME_24chars_minimum"
+backup_passphrase       = "REPLACE_ME_24chars_minimum"
+
+# 측정·시나리오 단계에서 바꾸는 값 (docs/GUIDE.md 의 순서 참고)
+app_cache_enabled     = true
+app_read_from_standby = true
+auto_failover         = false # S1 개선 후 true
+strict_egress         = false # S4 개선 후 true
+compliance_hardening  = false # S3 개선 후 true (dev_ssh_public_key 필요)
+dev_ssh_public_key    = ""     # ssh-keygen -t ed25519 -f ~/.ssh/yoe_dev_ed25519 -C yoe-dev

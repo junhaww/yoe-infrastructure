@@ -1,0 +1,57 @@
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/9\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/10\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/6\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/3\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/11\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/11\": request timeout"
+time="2026-12-13T12:21:52Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/10\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/6\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/12\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/4\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:53Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:54Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/5\": request timeout"
+time="2026-12-13T12:21:54Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/11\": request timeout"
+time="2026-12-13T12:21:54Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/8\": request timeout"
+time="2026-12-13T12:21:54Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:54Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:54Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/1\": request timeout"
+time="2026-12-13T12:21:55Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:55Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/5\": request timeout"
+time="2026-12-13T12:21:55Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:55Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:57Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products\": request timeout"
+time="2026-12-13T12:21:57Z" level=warning msg="Request Failed" error="Get \"https://<service_ip>/api/products/1\": request timeout"
+time="2026-12-13T12:21:58Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:21:58Z" level=warning msg="Request Failed" error="Post \"https://<service_ip>/api/orders\": request timeout"
+time="2026-12-13T12:24:52Z" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+
+{
+  "profile": "steady",
+  "base_url": "https://<service_ip>",
+  "requests": 13827,
+  "rps": 54.9884059651697,
+  "error_rate": 0.44724090547479567,
+  "p95_ms": 53.242500099999795,
+  "read_p95_ms": 215.01398329999998,
+  "pay_p95_ms": 41.39113894999999,
+  "pay_paid": 650,
+  "pay_checking": null,
+  "pay_unavailable_503": 5964,
+  "pay_retries": 5964,
+  "order_create_fail": 192,
+  "dropped_iterations": 48
+}

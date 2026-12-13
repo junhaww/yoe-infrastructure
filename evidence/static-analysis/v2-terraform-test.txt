@@ -1,0 +1,13 @@
+$ cd terraform && terraform test
+tests\plan.tftest.hcl... in progress
+  run "default_topology"... pass
+  run "s4_strict_egress"... pass
+  run "s1_auto_failover"... pass
+  run "s3_compliance"... pass
+  run "s3_requires_dev_key"... pass
+  run "reject_world_open_admin"... pass
+  run "reject_quota_overflow"... pass
+  run "reject_weak_secret"... pass
+tests\plan.tftest.hcl... tearing down
+tests\plan.tftest.hcl... pass
+Success! 8 passed, 0 failed.

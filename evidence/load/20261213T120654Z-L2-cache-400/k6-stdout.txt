@@ -1,0 +1,17 @@
+
+{
+  "profile": "ramp",
+  "base_url": "https://<service_ip>",
+  "requests": 98582,
+  "rps": 277.8023179101123,
+  "error_rate": 0,
+  "p95_ms": 47.016415349999995,
+  "read_p95_ms": 22.348991399999996,
+  "pay_p95_ms": 79.773519,
+  "pay_paid": 16521,
+  "pay_checking": null,
+  "pay_unavailable_503": null,
+  "pay_retries": null,
+  "order_create_fail": null,
+  "dropped_iterations": 24
+}

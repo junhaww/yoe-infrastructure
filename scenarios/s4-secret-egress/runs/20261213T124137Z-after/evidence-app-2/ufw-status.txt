@@ -1,0 +1,28 @@
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    192.0.2.0/24               
+[ 2] 22/tcp                     ALLOW IN    198.51.100.10                 
+[ 3] 22/tcp                     ALLOW IN    172.29.9.0/24            
+[ 4] 9100/tcp                   ALLOW IN    172.29.9.31              
+[ 5] 8443/tcp                   ALLOW IN    172.29.9.0/24            
+[ 6] 53/udp                     ALLOW OUT   Anywhere                   (out)
+[ 7] 53/tcp                     ALLOW OUT   Anywhere                   (out)
+[ 8] 80/tcp                     ALLOW OUT   Anywhere                   (out)
+[ 9] 443/tcp                    ALLOW OUT   Anywhere                   (out)
+[10] 123/udp                    ALLOW OUT   Anywhere                   (out)
+[11] 67/udp                     ALLOW OUT   Anywhere                   (out)
+[12] 172.29.9.21 5432/tcp      ALLOW OUT   Anywhere                   (out)
+[13] 172.29.9.22 5432/tcp      ALLOW OUT   Anywhere                   (out)
+[14] 172.29.9.23 5432/tcp      ALLOW OUT   Anywhere                   (out)
+[15] 172.29.9.21 6379/tcp      ALLOW OUT   Anywhere                   (out)
+[16] 172.29.9.31 9400/tcp      ALLOW OUT   Anywhere                   (out)
+[17] 172.29.9.31 6514/tcp      ALLOW OUT   Anywhere                   (out)
+[18] 53/udp (v6)                ALLOW OUT   Anywhere (v6)              (out)
+[19] 53/tcp (v6)                ALLOW OUT   Anywhere (v6)              (out)
+[20] 80/tcp (v6)                ALLOW OUT   Anywhere (v6)              (out)
+[21] 443/tcp (v6)               ALLOW OUT   Anywhere (v6)              (out)
+[22] 123/udp (v6)               ALLOW OUT   Anywhere (v6)              (out)
+[23] 67/udp (v6)                ALLOW OUT   Anywhere (v6)              (out)
+
